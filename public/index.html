@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wireframe Brainstorm</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <section class="gate" id="gate" aria-label="Passcode">
+        <p class="brand">Wireframe Brainstorm</p>
+        <h1>Enter passcode</h1>
+        <p class="lede">Shared access only. Ask the owner if you need the code.</p>
+        <label class="field-label" for="passcode">Passcode</label>
+        <input id="passcode" type="password" autocomplete="current-password" />
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="unlock">Unlock</button>
+        </div>
+        <p class="status" id="gate-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <div id="workspace" hidden>
+      <header class="hero">
+        <p class="brand">Wireframe Brainstorm</p>
+        <h1>Narrow the wireframe.</h1>
+        <p class="lede">
+          Describe a UI. Answer one question at a time. Lock a direction when it fits.
+        </p>
+      </header>
+
+      <div class="layout">
+        <aside class="checklist-panel" aria-label="Progress">
+          <h2 class="panel-title">Progress</h2>
+          <ol class="checklist" id="checklist"></ol>
+        </aside>
+
+        <main class="main">
+          <section class="composer" id="composer" aria-label="Design request">
+            <label class="field-label" for="prompt">Design request</label>
+            <textarea
+              id="prompt"
+              rows="4"
+              placeholder="e.g. BLAST results table with filters opening into a right panel"
+            ></textarea>
+            <div class="actions">
+              <button type="button" class="btn btn-primary" id="start">
+                Start
+              </button>
+            </div>
+          </section>
+
+          <section class="question" id="question" hidden aria-live="polite">
+            <h2 class="panel-title">Question</h2>
+            <p id="question-text"></p>
+            <div class="choices" id="choices"></div>
+            <details class="other">
+              <summary>Other…</summary>
+              <textarea id="other" rows="2" placeholder="Free-text answer"></textarea>
+              <button type="button" class="btn btn-ghost" id="send-other">
+                Send
+              </button>
+            </details>
+          </section>
+
+          <section class="gallery" id="gallery" aria-label="Wireframe options"></section>
+
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+
+          <div class="actions" id="session-actions" hidden>
+            <button type="button" class="btn btn-ghost" id="restart">
+              Start over
+            </button>
+          </div>
+
+          <section class="pick" id="pick" hidden>
+            <h2>Locked</h2>
+            <p id="pick-text"></p>
+            <pre id="pick-json"></pre>
+          </section>
+        </main>
+      </div>
+      </div>
+    </div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
