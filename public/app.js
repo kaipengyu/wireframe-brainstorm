@@ -26,6 +26,9 @@ const el = {
   tiles: document.getElementById("tiles"),
   buildBar: document.getElementById("build-bar"),
   buildBtn: document.getElementById("build"),
+  building: document.getElementById("building"),
+  buildingStage: document.getElementById("building-stage"),
+  buildingElapsed: document.getElementById("building-elapsed"),
   built: document.getElementById("built"),
   builtFrame: document.getElementById("built-frame"),
   copyHtml: document.getElementById("copy-html"),
@@ -233,7 +236,7 @@ function renderTiles(choices, wireframes) {
 }
 
 function renderBuildBar() {
-  const canBuild = state?.phase === "refine" && Boolean(state?.selectedId);
+  const canBuild = Boolean(state?.selectedId) && state?.phase !== "built";
   el.buildBar.hidden = !canBuild;
 }
 
@@ -313,19 +316,59 @@ async function answer(payload) {
   }
 }
 
+const BUILD_STAGES = [
+  "Composing layout…",
+  "Applying USWDS components…",
+  "Filling in placeholder copy…",
+  "Wiring header, hero, and footer…",
+  "Almost done…",
+];
+
+let buildProgressTimer = null;
+
+function startBuildProgress() {
+  const started = Date.now();
+  el.building.hidden = false;
+  el.built.hidden = true;
+  el.buildingStage.textContent = BUILD_STAGES[0];
+  el.buildingElapsed.textContent = "0s";
+  let i = 0;
+  buildProgressTimer = setInterval(() => {
+    const elapsed = Math.floor((Date.now() - started) / 1000);
+    el.buildingElapsed.textContent = `${elapsed}s`;
+    // Advance stage message every ~4s, cap at last message.
+    const next = Math.min(Math.floor(elapsed / 4), BUILD_STAGES.length - 1);
+    if (next !== i) {
+      i = next;
+      el.buildingStage.textContent = BUILD_STAGES[i];
+    }
+  }, 500);
+}
+
+function stopBuildProgress() {
+  if (buildProgressTimer) {
+    clearInterval(buildProgressTimer);
+    buildProgressTimer = null;
+  }
+  el.building.hidden = true;
+}
+
 async function build() {
   if (!sessionId) return;
   el.buildBtn.disabled = true;
-  setStatus("Building USWDS wireframe…");
+  setStatus("");
+  startBuildProgress();
   try {
     const data = await api("/api/build", {
       method: "POST",
       body: JSON.stringify({ sessionId }),
     });
+    stopBuildProgress();
     applyState(data);
     setStatus("Built.");
   } catch (err) {
-    setStatus(err.message || "Build failed", true);
+    stopBuildProgress();
+    setStatus(`${err.message || "Build failed"} — try again.`, true);
   } finally {
     el.buildBtn.disabled = false;
   }
@@ -348,6 +391,7 @@ function openBuiltInTab() {
 }
 
 function restart() {
+  stopBuildProgress();
   sessionId = null;
   state = null;
   refImage = null;

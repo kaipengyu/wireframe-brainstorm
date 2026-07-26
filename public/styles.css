@@ -16,6 +16,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html,
 body {
   margin: 0;
@@ -501,6 +505,58 @@ input:focus {
 
 .build-hint {
   font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---------- Building progress ---------- */
+
+.building {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1.15rem 1.2rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
+  animation: spin 0.9s linear infinite;
+  flex: 0 0 auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.building-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.building-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.building-stage {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.building-elapsed {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
   color: var(--muted);
 }
 

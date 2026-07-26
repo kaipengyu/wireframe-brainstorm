@@ -97,7 +97,7 @@
               <button type="button" class="btn btn-primary" id="build">
                 Build this wireframe
               </button>
-              <span class="build-hint">Pick a direction, then Build to render the full USWDS page.</span>
+              <span class="build-hint">Ready when you are — keep refining or Build the selected direction now.</span>
             </div>
 
             <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -107,6 +107,15 @@
                 Start over
               </button>
             </div>
+
+            <section class="building" id="building" hidden aria-live="polite">
+              <div class="spinner" aria-hidden="true"></div>
+              <div class="building-copy">
+                <p class="building-title">Building USWDS wireframe</p>
+                <p class="building-stage" id="building-stage">Composing layout…</p>
+                <p class="building-elapsed" id="building-elapsed">0s</p>
+              </div>
+            </section>
 
             <section class="built" id="built" hidden>
               <div class="built-bar">
