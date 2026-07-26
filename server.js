@@ -304,6 +304,17 @@ const server = http.createServer(async (req, res) => {
         session.wireframes = result.wireframes;
       }
 
+      // Hard cap: never ask more than 9 questions. After the 9th user answer,
+      // force refine phase and drop the question so the user can only Build.
+      const MAX_USER_TURNS = 9;
+      const userTurnCount = session.messages.filter(
+        (m) => m.role === "user"
+      ).length;
+      if (userTurnCount >= MAX_USER_TURNS) {
+        session.phase = "refine";
+        session.question = null;
+      }
+
       sendJson(
         res,
         200,

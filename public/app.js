@@ -237,6 +237,15 @@ function renderTiles(choices, wireframes) {
 function renderBuildBar() {
   const canBuild = Boolean(state?.selectedId) && state?.phase !== "built";
   el.buildBar.hidden = !canBuild;
+  if (!canBuild) return;
+  const ready = state?.phase === "refine" || !state?.question;
+  el.buildBar.classList.toggle("is-ready", ready);
+  const hint = el.buildBar.querySelector(".build-hint");
+  if (hint) {
+    hint.textContent = ready
+      ? "System says it's ready. Build the wireframe."
+      : "Answer a couple more to sharpen — or Build now.";
+  }
 }
 
 function renderBuilt() {
