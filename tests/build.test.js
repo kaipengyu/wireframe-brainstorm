@@ -124,4 +124,11 @@ describe("runBuild", () => {
     assert.ok(Array.isArray(userMsg.content));
     assert.ok(userMsg.content.some((p) => p.type === "image_url"));
   });
+
+  it("accepts html with uswds-init.min.js link", async () => {
+    const htmlWithInit = `<!doctype html><html><head><script src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3/dist/js/uswds-init.min.js"></script></head><body></body></html>`;
+    globalThis.fetch = mock.fn(async () => fakeResponse(htmlWithInit));
+    const out = await runBuild({ apiKey: "sk-test", session: goodSession });
+    assert.equal(out.html, htmlWithInit);
+  });
 });
