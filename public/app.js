@@ -20,11 +20,10 @@ const el = {
   checklist: document.getElementById("checklist"),
   question: document.getElementById("question"),
   questionText: document.getElementById("question-text"),
-  choices: document.getElementById("choices"),
   other: document.getElementById("other"),
   sendOther: document.getElementById("send-other"),
   status: document.getElementById("status"),
-  gallery: document.getElementById("gallery"),
+  tiles: document.getElementById("tiles"),
   buildBar: document.getElementById("build-bar"),
   buildBtn: document.getElementById("build"),
   built: document.getElementById("built"),
@@ -196,43 +195,40 @@ function renderQuestion(q) {
   }
   el.question.hidden = false;
   el.questionText.textContent = q.text;
-  el.choices.innerHTML = "";
-  for (const c of q.choices || []) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn choice";
-    btn.textContent = c.label;
-    btn.addEventListener("click", () => answer({ choiceId: c.id, selectedId: c.id }));
-    el.choices.appendChild(btn);
-  }
+  renderTiles(q.choices || [], state?.wireframes || []);
 }
 
-function renderGallery(wireframes) {
-  el.gallery.innerHTML = "";
-  for (const opt of wireframes || []) {
-    const card = document.createElement("article");
-    card.className =
-      "card" + (state?.selectedId === opt.id ? " is-selected" : "");
-    card.innerHTML = `
-      <div class="card-kicker">
-        <span class="card-id">${opt.id}</span>
+function renderTiles(choices, wireframes) {
+  el.tiles.innerHTML = "";
+  const wfById = new Map(wireframes.map((w) => [w.id, w]));
+  for (const c of choices) {
+    const wf = wfById.get(c.id);
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className =
+      "tile" + (state?.selectedId === c.id ? " is-selected" : "");
+    tile.disabled = state?.phase === "built";
+    tile.innerHTML = `
+      <div class="tile-header">
+        <span class="tile-id">${c.id}</span>
+        <span class="tile-label"></span>
       </div>
-      <h3></h3>
-      <p class="card-summary"></p>
-      <div class="frame"></div>
+      <div class="tile-frame"></div>
     `;
-    card.querySelector("h3").textContent = opt.title;
-    card.querySelector(".card-summary").textContent = opt.summary;
-    const frameEl = card.querySelector(".frame");
-    const thumbFrame = document.createElement("iframe");
-    thumbFrame.sandbox = "allow-scripts";
-    thumbFrame.title = `Thumbnail: ${opt.title}`;
-    thumbFrame.srcdoc = opt.html;
-    frameEl.appendChild(thumbFrame);
-    if (state?.phase !== "built") {
-      card.addEventListener("click", () => selectDirection(opt.id));
+    tile.querySelector(".tile-label").textContent = c.label;
+    if (wf) {
+      const thumb = document.createElement("iframe");
+      thumb.sandbox = "allow-scripts";
+      thumb.title = `Preview: ${c.label}`;
+      thumb.srcdoc = wf.html;
+      tile.querySelector(".tile-frame").appendChild(thumb);
+    } else {
+      tile.querySelector(".tile-frame").textContent = "(no preview)";
     }
-    el.gallery.appendChild(card);
+    tile.addEventListener("click", () =>
+      answer({ choiceId: c.id, selectedId: c.id })
+    );
+    el.tiles.appendChild(tile);
   }
 }
 
@@ -259,7 +255,6 @@ function applyState(data) {
   el.sessionActions.hidden = false;
   renderChecklist(data.checklist);
   renderQuestion(data.question);
-  renderGallery(data.wireframes);
   renderBuildBar();
   renderBuilt();
 }
@@ -303,7 +298,7 @@ async function start() {
 async function answer(payload) {
   if (!sessionId) return;
   setStatus("Updating…");
-  el.choices.querySelectorAll("button").forEach((b) => (b.disabled = true));
+  el.tiles.querySelectorAll("button").forEach((b) => (b.disabled = true));
   try {
     const data = await api("/api/turn", {
       method: "POST",
@@ -314,22 +309,8 @@ async function answer(payload) {
   } catch (err) {
     setStatus(err.message || "Turn failed", true);
     // Re-enable choice buttons so the user can retry after a network error.
-    el.choices.querySelectorAll("button").forEach((b) => (b.disabled = false));
+    el.tiles.querySelectorAll("button").forEach((b) => (b.disabled = false));
   }
-}
-
-function selectDirection(id) {
-  if (!state) return;
-  state = { ...state, selectedId: id };
-  renderGallery(state.wireframes);
-  renderBuildBar();
-  // Send to server so it's persisted, without spending a Q&A turn.
-  void api("/api/turn", {
-    method: "POST",
-    body: JSON.stringify({ sessionId, selectedId: id }),
-  })
-    .then((data) => applyState(data))
-    .catch((err) => setStatus(err.message || "Selection failed", true));
 }
 
 async function build() {
@@ -378,7 +359,7 @@ function restart() {
   el.built.hidden = true;
   el.buildBar.hidden = true;
   el.sessionActions.hidden = true;
-  el.gallery.innerHTML = "";
+  el.tiles.innerHTML = "";
   el.checklist.innerHTML = "";
   el.other.value = "";
   setStatus("");

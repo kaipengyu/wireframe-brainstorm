@@ -412,31 +412,76 @@ input:focus {
   font-size: 0.85rem;
 }
 
-/* ---------- Gallery / thumbnails ---------- */
+/* ---------- Tiles (option = wireframe preview) ---------- */
 
-.gallery {
-  margin-top: 1.25rem;
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.85rem;
+  margin: 0.75rem 0 0.5rem;
 }
 
-.card {
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  background: var(--card);
+  border: 2px solid var(--line);
+  padding: 0.75rem;
   cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  width: 100%;
 }
 
-.frame {
-  padding: 0;
+.tile:hover:not(:disabled) {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.tile.is-selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.tile:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.tile-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.tile-id {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.tile-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.tile-frame {
   border: 1px solid var(--line);
   background: #fff;
-  min-height: 150px;
-  max-height: 170px;
+  height: 160px;
   overflow: hidden;
-  font-family: "Source Sans 3", system-ui, sans-serif;
-  font-size: 0.8rem;
 }
 
-.frame iframe {
+.tile-frame iframe {
   width: 100%;
   height: 100%;
-  min-height: 150px;
   border: none;
   display: block;
   pointer-events: none;

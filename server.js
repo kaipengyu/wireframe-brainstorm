@@ -256,9 +256,6 @@ const server = http.createServer(async (req, res) => {
 
       let result;
       try {
-        const hasFrames = (session.wireframes || []).length >= 2;
-        const userTurns = session.messages.filter((m) => m.role === "user").length;
-        const questionOnly = hasFrames && userTurns > 0 && userTurns % 2 === 1;
         result = await runTurn({
           apiKey,
           model: process.env.OPENAI_MODEL || "gpt-4.1-mini",
@@ -266,7 +263,6 @@ const server = http.createServer(async (req, res) => {
           history: session.messages,
           userMessage,
           currentWireframes: session.wireframes,
-          questionOnly,
           firstTurn,
         });
       } catch (err) {
