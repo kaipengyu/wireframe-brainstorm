@@ -298,9 +298,8 @@ const server = http.createServer(async (req, res) => {
         });
       if (result.refreshWireframes && result.wireframes.length >= 2) {
         session.wireframes = result.wireframes;
-        // Wireframe ids (a/b/c) are positional and reused each turn; the previous
-        // selection no longer refers to the same direction, so always clear it.
-        session.selectedId = null;
+        // Keep selectedId sticky: it represents the direction the user is exploring;
+        // Build should stay enabled across refinement turns.
       } else if (result.wireframes.length >= 2 && !session.wireframes.length) {
         session.wireframes = result.wireframes;
       }

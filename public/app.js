@@ -208,8 +208,7 @@ function renderTiles(choices, wireframes) {
     const wf = wfById.get(c.id);
     const tile = document.createElement("button");
     tile.type = "button";
-    tile.className =
-      "tile" + (state?.selectedId === c.id ? " is-selected" : "");
+    tile.className = "tile";
     tile.disabled = state?.phase === "built";
     tile.innerHTML = `
       <div class="tile-header">
