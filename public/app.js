@@ -223,7 +223,12 @@ function renderGallery(wireframes) {
     `;
     card.querySelector("h3").textContent = opt.title;
     card.querySelector(".card-summary").textContent = opt.summary;
-    card.querySelector(".frame").innerHTML = opt.html;
+    const frameEl = card.querySelector(".frame");
+    const thumbFrame = document.createElement("iframe");
+    thumbFrame.sandbox = "allow-scripts";
+    thumbFrame.title = `Thumbnail: ${opt.title}`;
+    thumbFrame.srcdoc = opt.html;
+    frameEl.appendChild(thumbFrame);
     if (state?.phase !== "built") {
       card.addEventListener("click", () => selectDirection(opt.id));
     }
