@@ -156,6 +156,9 @@ async function pickFile(file) {
     refImage = null;
     showRefPreview();
     setStatus(err.message, true);
+  } finally {
+    // Reset the file input so selecting the same file again re-triggers change.
+    el.refImage.value = "";
   }
 }
 
@@ -229,8 +232,7 @@ function renderGallery(wireframes) {
 }
 
 function renderBuildBar() {
-  const canBuild =
-    state?.phase === "refine" && state?.selectedId && state?.phase !== "built";
+  const canBuild = state?.phase === "refine" && Boolean(state?.selectedId);
   el.buildBar.hidden = !canBuild;
 }
 
@@ -306,7 +308,8 @@ async function answer(payload) {
     setStatus("Answer to refine the wireframes, or Build when ready.");
   } catch (err) {
     setStatus(err.message || "Turn failed", true);
-    renderQuestion(state?.question);
+    // Re-enable choice buttons so the user can retry after a network error.
+    el.choices.querySelectorAll("button").forEach((b) => (b.disabled = false));
   }
 }
 
