@@ -5,10 +5,12 @@ import { fileURLToPath } from "node:url";
 import {
   createSession,
   getSession,
-  lockSession,
+  setSelected,
+  setBuilt,
   toPublic,
 } from "./lib/session.js";
 import { runTurn } from "./lib/openai-turn.js";
+import { runBuild } from "./lib/build.js";
 import {
   checkPasscode,
   issueToken,
@@ -144,35 +146,86 @@ const server = http.createServer(async (req, res) => {
 
       let session;
       let userMessage;
+      let firstTurn = false;
 
       if (!body.sessionId) {
-        const message = String(body.message || "").trim();
-        if (!message) {
-          sendJson(res, 400, { error: "message required to start" });
+        const text = String(body.text || body.message || "").trim();
+        if (!text) {
+          sendJson(res, 400, { error: "text required to start" });
           return;
         }
-        if (message.length > 4000) {
-          sendJson(res, 400, { error: "message too long (max 4000)" });
+        if (text.length > 4000) {
+          sendJson(res, 400, { error: "text too long (max 4000)" });
           return;
         }
-        session = createSession(message);
-        userMessage = message;
+
+        let referenceImage = null;
+        if (body.referenceImageDataUrl) {
+          const mediaType = String(body.referenceImageMediaType || "");
+          if (!/^image\/(png|jpe?g|webp)$/.test(mediaType)) {
+            sendJson(res, 400, { error: "unsupported image media type" });
+            return;
+          }
+          const dataUrl = String(body.referenceImageDataUrl);
+          if (!dataUrl.startsWith(`data:${mediaType};base64,`)) {
+            sendJson(res, 400, { error: "malformed image data URL" });
+            return;
+          }
+          const b64 = dataUrl.split(",", 2)[1] || "";
+          // ~2MB decoded (base64 inflates ~4/3).
+          if (b64.length > 2_800_000) {
+            sendJson(res, 400, { error: "image exceeds 2MB" });
+            return;
+          }
+          referenceImage = { mediaType, dataUrl };
+        }
+
+        let referenceUrl = null;
+        if (body.referenceUrl) {
+          const raw = String(body.referenceUrl).trim();
+          if (!/^https?:\/\//i.test(raw)) {
+            sendJson(res, 400, { error: "URL must start with http(s)://" });
+            return;
+          }
+          referenceUrl = raw;
+        }
+
+        session = createSession({ text, referenceUrl, referenceImage });
+        userMessage = text;
+        firstTurn = true;
       } else {
         session = getSession(String(body.sessionId));
         if (!session) {
           sendJson(res, 404, { error: "session not found" });
           return;
         }
-        if (session.phase === "locked") {
-          sendJson(res, 400, { error: "session already locked" });
+        if (session.phase === "built") {
+          sendJson(res, 400, { error: "session already built" });
           return;
         }
+
+        if (body.selectedId) {
+          try {
+            setSelected(session.id, String(body.selectedId));
+          } catch (err) {
+            sendJson(res, 400, { error: err.message });
+            return;
+          }
+        }
+
         const choiceId = body.choiceId != null ? String(body.choiceId) : "";
         const message = String(body.message || "").trim();
+
+        // selectedId-only ping: persist selection, return snapshot, DO NOT call the model.
         if (!choiceId && !message) {
-          sendJson(res, 400, { error: "choiceId or message required" });
+          if (!body.selectedId) {
+            sendJson(res, 400, { error: "choiceId, message, or selectedId required" });
+            return;
+          }
+          sendJson(res, 200, toPublic(session));
           return;
         }
+
         if (choiceId && session.question?.choices) {
           const choice = session.question.choices.find((c) => c.id === choiceId);
           userMessage = choice
@@ -194,7 +247,6 @@ const server = http.createServer(async (req, res) => {
       try {
         const hasFrames = (session.wireframes || []).length >= 2;
         const userTurns = session.messages.filter((m) => m.role === "user").length;
-        // First turn = full frames. Then alternate: question-only, full refresh, …
         const questionOnly = hasFrames && userTurns > 0 && userTurns % 2 === 1;
         result = await runTurn({
           apiKey,
@@ -204,6 +256,7 @@ const server = http.createServer(async (req, res) => {
           userMessage,
           currentWireframes: session.wireframes,
           questionOnly,
+          firstTurn,
         });
       } catch (err) {
         session.phase = snapshot.phase;
@@ -222,26 +275,29 @@ const server = http.createServer(async (req, res) => {
           wireframes: (result.refreshWireframes
             ? result.wireframes
             : session.wireframes
-          ).map((w) => ({
-            id: w.id,
-            title: w.title,
-            summary: w.summary,
-          })),
+          ).map((w) => ({ id: w.id, title: w.title, summary: w.summary })),
         }),
       });
       session.phase = result.phase;
       session.question =
         result.question ||
         ({
-          text: "Anything else to refine before you lock a direction?",
+          text: "Anything else to refine before you Build?",
           choices: [
-            { id: "a", label: "Looks good — I'll lock one" },
+            { id: "a", label: "Looks good — I'll Build" },
             { id: "b", label: "Simplify the layout" },
             { id: "c", label: "Add more detail" },
           ],
         });
       if (result.refreshWireframes && result.wireframes.length >= 2) {
         session.wireframes = result.wireframes;
+        // If selectedId no longer matches a wireframe, clear it.
+        if (
+          session.selectedId &&
+          !session.wireframes.find((w) => w.id === session.selectedId)
+        ) {
+          session.selectedId = null;
+        }
       } else if (result.wireframes.length >= 2 && !session.wireframes.length) {
         session.wireframes = result.wireframes;
       }
@@ -257,7 +313,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (req.method === "POST" && url.pathname === "/api/lock") {
+  if (req.method === "POST" && url.pathname === "/api/build") {
     const authErr = requireAuth(req);
     if (authErr) {
       sendJson(res, 401, { error: authErr });
@@ -266,21 +322,42 @@ const server = http.createServer(async (req, res) => {
     try {
       const body = JSON.parse((await readBody(req)) || "{}");
       const sessionId = String(body.sessionId || "");
-      const wireframeId = String(body.wireframeId || "");
-      if (!sessionId || !wireframeId) {
-        sendJson(res, 400, { error: "sessionId and wireframeId required" });
+      if (!sessionId) {
+        sendJson(res, 400, { error: "sessionId required" });
         return;
       }
-      if (!getSession(sessionId)) {
+      const session = getSession(sessionId);
+      if (!session) {
         sendJson(res, 404, { error: "session not found" });
         return;
       }
-      const session = lockSession(sessionId, wireframeId);
-      sendJson(res, 200, toPublic(session));
+      if (session.phase === "built") {
+        sendJson(res, 400, { error: "session already built" });
+        return;
+      }
+      if (!session.selectedId) {
+        sendJson(res, 400, { error: "pick a direction first" });
+        return;
+      }
+      const apiKey = String(process.env.OPENAI_API_KEY || "").trim();
+      if (!apiKey) {
+        sendJson(res, 503, { error: "OPENAI_API_KEY missing." });
+        return;
+      }
+
+      const result = await runBuild({
+        apiKey,
+        model: process.env.OPENAI_MODEL || "gpt-4.1-mini",
+        session,
+      });
+      setBuilt(session.id, result.html);
+      sendJson(
+        res,
+        200,
+        toPublic(session, { model: result.model, usage: result.usage })
+      );
     } catch (err) {
-      const msg = err.message || "lock failed";
-      const status = /not found/i.test(msg) ? 404 : 400;
-      sendJson(res, status, { error: msg });
+      sendJson(res, 500, { error: err.message || "build failed" });
     }
     return;
   }
