@@ -12,6 +12,10 @@ import {
 import { runTurn } from "./lib/openai-turn.js";
 import { runBuild } from "./lib/build.js";
 import {
+  resolvePhaseWithCaps,
+  emptyPhaseCounts,
+} from "./lib/phase-caps.js";
+import {
   checkPasscode,
   issueToken,
   requireAuth,
@@ -267,6 +271,7 @@ const server = http.createServer(async (req, res) => {
           userMessage,
           currentWireframes: session.wireframes,
           firstTurn,
+          phaseCounts: session.phaseCounts || emptyPhaseCounts(),
         });
       } catch (err) {
         session.phase = snapshot.phase;
@@ -277,45 +282,65 @@ const server = http.createServer(async (req, res) => {
       }
 
       session.messages.push({ role: "user", content: userMessage });
+      const framesForHistory = (
+        result.refreshWireframes ? result.wireframes : session.wireframes
+      ).map((w) => ({ id: w.id, title: w.title, summary: w.summary }));
       session.messages.push({
         role: "assistant",
         content: JSON.stringify({
           phase: result.phase,
+          questionKind: result.questionKind,
           question: result.question,
-          wireframes: (result.refreshWireframes
-            ? result.wireframes
-            : session.wireframes
-          ).map((w) => ({ id: w.id, title: w.title, summary: w.summary })),
+          wireframes: framesForHistory,
         }),
       });
-      session.phase = result.phase;
-      session.question =
-        result.question ||
-        ({
-          text: "Anything else to refine before you Build?",
-          choices: [
-            { id: "a", label: "Looks good — I'll Build" },
-            { id: "b", label: "Simplify the layout" },
-            { id: "c", label: "Add more detail" },
-          ],
-        });
-      if (result.refreshWireframes && result.wireframes.length >= 2) {
-        session.wireframes = result.wireframes;
-        // Keep selectedId sticky: it represents the direction the user is exploring;
-        // Build should stay enabled across refinement turns.
-      } else if (result.wireframes.length >= 2 && !session.wireframes.length) {
-        session.wireframes = result.wireframes;
-      }
 
-      // Hard cap: never ask more than 9 questions. After the 9th user answer,
-      // force refine phase and drop the question so the user can only Build.
-      const MAX_USER_TURNS = 9;
-      const userTurnCount = session.messages.filter(
-        (m) => m.role === "user"
-      ).length;
-      if (userTurnCount >= MAX_USER_TURNS) {
+      if (!session.phaseCounts) session.phaseCounts = emptyPhaseCounts();
+      if (!Array.isArray(session.seenPhases)) session.seenPhases = ["clarify"];
+
+      const { phase: nextPhase, refineFull } = resolvePhaseWithCaps({
+        requestedPhase: result.phase,
+        phaseCounts: session.phaseCounts,
+        seenPhases: session.seenPhases,
+      });
+
+      if (refineFull) {
         session.phase = "refine";
         session.question = null;
+        session.questionKind = null;
+        if (!session.seenPhases.includes("refine")) {
+          session.seenPhases.push("refine");
+        }
+      } else {
+        session.phase = nextPhase;
+        if (!session.seenPhases.includes(nextPhase)) {
+          session.seenPhases.push(nextPhase);
+        }
+        session.phaseCounts[nextPhase] =
+          (Number(session.phaseCounts[nextPhase]) || 0) + 1;
+
+        session.questionKind = result.questionKind || null;
+        session.question =
+          result.question ||
+          ({
+            text: "Anything else to refine before you Build?",
+            choices: [
+              { id: "a", label: "Looks good — I'll Build" },
+              { id: "b", label: "Simplify the layout" },
+              { id: "c", label: "Add more detail" },
+            ],
+          });
+        // Scope turns keep prior wireframes; only layout refreshes them.
+        if (result.questionKind === "layout") {
+          if (result.refreshWireframes && result.wireframes.length >= 2) {
+            session.wireframes = result.wireframes;
+          } else if (
+            result.wireframes.length >= 2 &&
+            !session.wireframes.length
+          ) {
+            session.wireframes = result.wireframes;
+          }
+        }
       }
 
       sendJson(

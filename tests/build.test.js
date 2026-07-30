@@ -9,6 +9,9 @@ describe("BUILD_PROMPT", () => {
     assert.ok(BUILD_PROMPT.includes("ncbi-header"));
     assert.ok(BUILD_PROMPT.includes("ncbi-footer"));
     assert.ok(BUILD_PROMPT.includes("ncbi-hero"));
+    assert.ok(BUILD_PROMPT.includes("placeholder-icon.svg"));
+    assert.match(BUILD_PROMPT, /solid colors? only|No photo/i);
+    assert.match(BUILD_PROMPT, /light text|Contrast/i);
     assert.match(BUILD_PROMPT, /Return ONLY JSON/i);
   });
 

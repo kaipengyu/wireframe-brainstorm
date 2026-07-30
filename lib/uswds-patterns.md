@@ -53,17 +53,17 @@ Layout: `grid-container`, `grid-row`, `grid-col-*` / `desktop:grid-col-*`, `usa-
 ```
 
 ## RECIPE: Hero (use when page has search/intro band)
+No photo / webp / banner images. Solid color fill only (primary-darker `#112e51` or similar token).
 ```html
 <section class="ncbi-hero" aria-labelledby="ncbi-hero-heading">
-  <div class="ncbi-hero__image-container">
-    <img class="ncbi-hero__image" alt="" src="images/banner.webp" />
+  <div class="ncbi-hero__image-container" style="background-color:#112e51; min-height:20rem;">
     <div class="ncbi-hero__container">
       <div class="ncbi-hero__box">
-        <h1 id="ncbi-hero-heading" class="ncbi-hero__heading ncbi-hero__heading--with-intro">Page title</h1>
+        <h1 id="ncbi-hero-heading" class="ncbi-hero__heading ncbi-hero__heading--with-intro" style="color:#fff;">Page title</h1>
         <div class="ncbi-hero__introduction ncbi-rich-text ncbi-darker-background">
-          <p>Short intro.</p>
+          <p style="color:#fff;">Short intro. (Light text on this dark surface — never dark gray/black.)</p>
           <form>
-            <label class="usa-label" for="quick-seq">Enter the sequence</label>
+            <label class="usa-label" for="quick-seq" style="color:#fff;">Enter the sequence</label>
             <textarea class="usa-textarea" id="quick-seq" name="query" rows="3"></textarea>
             <button type="submit" class="usa-button">START</button>
             <a href="#" class="usa-link">Advanced Search</a>
@@ -76,21 +76,29 @@ Layout: `grid-container`, `grid-row`, `grid-col-*` / `desktop:grid-col-*`, `usa-
 ```
 
 ## RECIPE: Program cards (homepage-style grids)
+Use gray placeholder icons only — never BLAST-specific SVGs (nucleotide/protein/primer).
 ```html
 <div class="blast-programs__grid">
-  <a href="#" class="blast-program-card" aria-label="BLASTn description">
+  <a href="#" class="blast-program-card" aria-label="Program description">
     <div class="blast-program-card__icon" aria-hidden="true">
-      <img src="images/nucleotide.svg" alt="" height="34" />
+      <img src="images/placeholder-icon.svg" alt="" height="34" width="34" />
     </div>
-    <h3 class="blast-program-card__name">BLASTn</h3>
+    <h3 class="blast-program-card__name">Program name</h3>
     <div class="blast-program-card__desc">Short description</div>
   </a>
 </div>
 <a href="#" class="blast-program-card blast-program-card--secondary">
-  <h3 class="blast-program-card__name">Smart BLAST</h3>
+  <h3 class="blast-program-card__name">Secondary program</h3>
   <div class="blast-program-card__desc">Secondary card</div>
 </a>
 ```
+
+## Contrast & alignment (critical)
+- **Backgrounds: solid colors only.** No `<img>` / `background-image` / photos for hero or section fills. Use tokens (`#112e51`, `#0071bc`, `#f0f0f0`, `#fff`).
+- Allowed images: NCBI logo SVG in header, `images/placeholder-icon.svg` for cards, sprite icons — nothing else.
+- On `ncbi-darker-background` / dark hero boxes: use **light** text (`#fff`). Never dark/black body text on navy.
+- Keep recipe class trees so header / hero / footer / card grids align with NCBI chrome.
+- Prefer `grid-container` / `grid-row` / `grid-col-*` for main content alignment.
 
 ## RECIPE: Footer (required)
 ```html
@@ -128,6 +136,10 @@ Layout: `grid-container`, `grid-row`, `grid-col-*` / `desktop:grid-col-*`, `usa-
 - Do copy recipes' class trees verbatim; swap text/links only.
 - Do include `ncbi-header` and `ncbi-footer` on every built page.
 - Do use `usa-textarea` / `usa-label` for forms — never bare `<textarea>` / unstyled inputs.
+- Do use `images/placeholder-icon.svg` for card icons (not product-specific artwork).
+- Do use **solid color** hero/section backgrounds (`background-color:#112e51`) — never photos or decorative hero images.
+- Do keep light text on dark hero / `ncbi-darker-background` surfaces.
 - Don't invent a text-only "official website" banner instead of NCBI header.
 - Don't use stock USWDS CSS CDN or invent hexes outside the token list.
 - Don't add custom class names for these primitives.
+- Don't put dark body text on navy/dark backgrounds.- Don't use `<img class="ncbi-hero__image">` or any decorative background image.

@@ -20,14 +20,36 @@ describe("rewriteThemeUrls", () => {
     assert.match(out, /href="\/theme\/static\/img\/sprite\.svg#search"/);
   });
 
-  it("leaves absolute and CDN URLs alone", () => {
-    const html = `<link href="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.8.2/dist/js/uswds-init.min.js"><img src="/theme/styles.css">`;
-    assert.equal(rewriteThemeUrls(html), html);
+  it("rewrites to absolute origin/theme when origin provided", () => {
+    const html = `<link href="styles.css"><img src="static/x.svg"><img src="images/banner.webp">`;
+    const out = rewriteThemeUrls(html, "http://localhost:3847");
+    assert.match(out, /href="http:\/\/localhost:3847\/theme\/styles\.css"/);
+    assert.match(out, /src="http:\/\/localhost:3847\/theme\/static\/x\.svg"/);
+    assert.match(out, /src="http:\/\/localhost:3847\/theme\/images\/banner\.webp"/);
   });
 
-  it("is idempotent", () => {
+  it("upgrades /theme/ paths to absolute when origin provided", () => {
+    const html = `<link href="/theme/styles.css"><img src="/theme/static/x.svg">`;
+    const out = rewriteThemeUrls(html, "http://localhost:3847/");
+    assert.match(out, /href="http:\/\/localhost:3847\/theme\/styles\.css"/);
+    assert.match(out, /src="http:\/\/localhost:3847\/theme\/static\/x\.svg"/);
+  });
+
+  it("leaves CDN URLs alone", () => {
+    const html = `<link href="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.8.2/dist/js/uswds-init.min.js">`;
+    assert.equal(rewriteThemeUrls(html), html);
+    assert.equal(rewriteThemeUrls(html, "http://localhost:3847"), html);
+  });
+
+  it("is idempotent without origin", () => {
     const html = `<link href="styles.css"><img src="static/x.svg">`;
     const once = rewriteThemeUrls(html);
     assert.equal(rewriteThemeUrls(once), once);
+  });
+
+  it("is idempotent with origin", () => {
+    const html = `<link href="styles.css"><img src="static/x.svg">`;
+    const once = rewriteThemeUrls(html, "http://localhost:3847");
+    assert.equal(rewriteThemeUrls(once, "http://localhost:3847"), once);
   });
 });

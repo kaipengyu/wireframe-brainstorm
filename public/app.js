@@ -22,6 +22,7 @@ const el = {
   checklist: document.getElementById("checklist"),
   question: document.getElementById("question"),
   questionText: document.getElementById("question-text"),
+  phaseBudget: document.getElementById("phase-budget"),
   other: document.getElementById("other"),
   sendOther: document.getElementById("send-other"),
   status: document.getElementById("status"),
@@ -200,38 +201,64 @@ function renderQuestion(q) {
   }
   el.question.hidden = false;
   el.questionText.textContent = q.text;
-  renderTiles(q.choices || [], state?.wireframes || []);
+  const budget = state?.phaseBudget;
+  if (budget && el.phaseBudget) {
+    el.phaseBudget.hidden = false;
+    const label =
+      budget.phase.charAt(0).toUpperCase() + budget.phase.slice(1);
+    el.phaseBudget.textContent = `${label} · question ${budget.asked} of ${budget.max}`;
+  } else if (el.phaseBudget) {
+    el.phaseBudget.hidden = true;
+    el.phaseBudget.textContent = "";
+  }
+  const kind = state?.questionKind || "layout";
+  // Scope: choice buttons only. Layout: tiles with thumbs (use current wireframes).
+  const frames = kind === "scope" ? [] : state?.wireframes || [];
+  renderTiles(q.choices || [], frames, kind);
 }
 
-function renderTiles(choices, wireframes) {
+function renderTiles(choices, wireframes, questionKind = "layout") {
   el.tiles.innerHTML = "";
+  const isScope = questionKind === "scope";
+  el.tiles.classList.toggle("tiles--scope", isScope);
   const wfById = new Map(wireframes.map((w) => [w.id, w]));
   for (const c of choices) {
     const wf = wfById.get(c.id);
     const tile = document.createElement("button");
     tile.type = "button";
-    tile.className = "tile";
+    tile.className = isScope ? "tile tile--choice" : "tile";
     tile.disabled = state?.phase === "built";
-    tile.innerHTML = `
-      <div class="tile-header">
-        <span class="tile-id">${c.id}</span>
-        <span class="tile-label"></span>
-      </div>
-      <div class="tile-frame"></div>
-    `;
-    tile.querySelector(".tile-label").textContent = c.label;
-    if (wf) {
-      const thumb = document.createElement("iframe");
-      thumb.sandbox = "allow-scripts";
-      thumb.title = `Preview: ${c.label}`;
-      thumb.srcdoc = wf.html;
-      tile.querySelector(".tile-frame").appendChild(thumb);
+    if (isScope) {
+      tile.innerHTML = `
+        <div class="tile-header">
+          <span class="tile-id">${c.id}</span>
+          <span class="tile-label"></span>
+        </div>
+      `;
+      tile.querySelector(".tile-label").textContent = c.label;
+      tile.addEventListener("click", () => answer({ choiceId: c.id }));
     } else {
-      tile.querySelector(".tile-frame").textContent = "(no preview)";
+      tile.innerHTML = `
+        <div class="tile-header">
+          <span class="tile-id">${c.id}</span>
+          <span class="tile-label"></span>
+        </div>
+        <div class="tile-frame"></div>
+      `;
+      tile.querySelector(".tile-label").textContent = c.label;
+      if (wf) {
+        const thumb = document.createElement("iframe");
+        thumb.sandbox = "allow-scripts";
+        thumb.title = `Preview: ${c.label}`;
+        thumb.srcdoc = wf.html;
+        tile.querySelector(".tile-frame").appendChild(thumb);
+      } else {
+        tile.querySelector(".tile-frame").textContent = "(no preview)";
+      }
+      tile.addEventListener("click", () =>
+        answer({ choiceId: c.id, selectedId: c.id })
+      );
     }
-    tile.addEventListener("click", () =>
-      answer({ choiceId: c.id, selectedId: c.id })
-    );
     el.tiles.appendChild(tile);
   }
 }
@@ -259,7 +286,10 @@ function renderBuilt() {
   el.question.hidden = true;
   el.composer.hidden = true;
   el.buildBar.hidden = true;
-  el.builtFrame.srcdoc = rewriteThemeUrls(state.built.html);
+  el.builtFrame.srcdoc = rewriteThemeUrls(
+    state.built.html,
+    window.location.origin
+  );
 }
 
 function applyState(data) {
@@ -394,7 +424,7 @@ function copyBuiltHtml() {
 
 function openBuiltInTab() {
   if (!state?.built?.html) return;
-  const html = rewriteThemeUrls(state.built.html);
+  const html = rewriteThemeUrls(state.built.html, window.location.origin);
   const blob = new Blob([html], { type: "text/html" });
   const url = URL.createObjectURL(blob);
   window.open(url, "_blank", "noopener");

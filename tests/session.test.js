@@ -92,6 +92,17 @@ describe("session", () => {
     assert.equal(pub.selectedId, null);
     assert.equal(pub.built, null);
     assert.equal(pub.request.text, "x");
+    assert.equal(pub.questionKind, null);
+    assert.deepEqual(pub.phaseCounts, {
+      clarify: 0,
+      approaches: 0,
+      refine: 0,
+    });
+    assert.deepEqual(pub.phaseBudget, {
+      phase: "clarify",
+      asked: 0,
+      max: 3,
+    });
     assert.ok(Array.isArray(pub.checklist));
     assert.equal(pub.checklist.find((c) => c.id === "clarify").status, "active");
   });

@@ -3,15 +3,19 @@ import assert from "node:assert/strict";
 import { runTurn, SYSTEM_PROMPT, QUESTION_ONLY_PROMPT } from "../lib/openai-turn.js";
 
 describe("openai-turn prompts", () => {
-  it("SYSTEM_PROMPT embeds NCBI cheatsheet and pairing rule", () => {
+  it("SYSTEM_PROMPT embeds NCBI cheatsheet and questionKind rule", () => {
     assert.ok(SYSTEM_PROMPT.includes("USWDS"), "no USWDS mention");
     assert.ok(SYSTEM_PROMPT.includes("ncbi-header"), "cheatsheet not injected");
-    assert.match(SYSTEM_PROMPT, /choices\[i\]\.id.*wireframes\[i\]\.id/i);
+    assert.ok(SYSTEM_PROMPT.includes("questionKind"));
+    assert.match(SYSTEM_PROMPT, /clarify.*approaches/i);
+    assert.match(SYSTEM_PROMPT, /at most 3 questions/i);
+    assert.match(SYSTEM_PROMPT, /at most 5 questions/i);
     assert.match(SYSTEM_PROMPT, /#0071bc/);
   });
 
-  it("QUESTION_ONLY_PROMPT includes pairing rule", () => {
-    assert.match(QUESTION_ONLY_PROMPT, /choices\[i\]\.id.*wireframes\[i\]\.id/i);
+  it("QUESTION_ONLY_PROMPT includes questionKind scope", () => {
+    assert.ok(QUESTION_ONLY_PROMPT.includes("questionKind"));
+    assert.ok(QUESTION_ONLY_PROMPT.includes("scope"));
   });
 });
 
@@ -39,6 +43,7 @@ describe("runTurn", () => {
     globalThis.fetch = mock.fn(async () =>
       mockOkResponse({
         phase: "clarify",
+        questionKind: "layout",
         question: {
           text: "Sidebar?",
           choices: [
@@ -61,8 +66,10 @@ describe("runTurn", () => {
     });
 
     assert.equal(result.phase, "clarify");
+    assert.equal(result.questionKind, "layout");
     assert.equal(result.wireframes.length, 2);
     assert.equal(result.question.text, "Sidebar?");
+    assert.equal(result.refreshWireframes, true);
     assert.equal(result.model, "gpt-4.1-mini");
   });
 
@@ -72,6 +79,7 @@ describe("runTurn", () => {
       captured = JSON.parse(init.body);
       return mockOkResponse({
         phase: "clarify",
+        questionKind: "layout",
         question: { text: "?", choices: [{ id: "a", label: "A" }] },
         wireframes: [{ id: "a", title: "A", html: "<div/>" }],
       });
@@ -105,6 +113,7 @@ describe("runTurn", () => {
       captured = JSON.parse(init.body);
       return mockOkResponse({
         phase: "clarify",
+        questionKind: "layout",
         question: { text: "?", choices: [{ id: "a", label: "A" }] },
         wireframes: [{ id: "a", title: "A", html: "<div/>" }],
       });
@@ -131,6 +140,7 @@ describe("runTurn", () => {
       captured = JSON.parse(init.body);
       return mockOkResponse({
         phase: "clarify",
+        questionKind: "layout",
         question: { text: "?", choices: [{ id: "a", label: "A" }] },
         wireframes: [{ id: "a", title: "A", html: "<div/>" }],
       });
@@ -150,6 +160,36 @@ describe("runTurn", () => {
         ? userMsg.content
         : userMsg.content.find((p) => p.type === "text").text;
     assert.match(text, /Reference URL.*example\.gov\/foo/);
+  });
+
+  it("returns scope questionKind with empty wireframes and refreshWireframes false", async () => {
+    globalThis.fetch = mock.fn(async () =>
+      mockOkResponse({
+        phase: "clarify",
+        questionKind: "scope",
+        question: {
+          text: "Audience?",
+          choices: [
+            { id: "a", label: "Researchers" },
+            { id: "b", label: "Public" },
+          ],
+        },
+        wireframes: [],
+        refreshWireframes: false,
+      })
+    );
+
+    const result = await runTurn({
+      apiKey: "sk-test",
+      request: { text: "blast home", referenceUrl: null, referenceImage: null },
+      history: [],
+      userMessage: "blast home",
+    });
+
+    assert.equal(result.questionKind, "scope");
+    assert.equal(result.wireframes.length, 0);
+    assert.equal(result.refreshWireframes, false);
+    assert.equal(result.question.choices.length, 2);
   });
 
   it("throws on OpenAI error", async () => {

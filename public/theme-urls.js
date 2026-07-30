@@ -1,22 +1,42 @@
-const THEME_BASE = "/theme";
-
-/** Relative BLAST asset paths → same-origin /theme/... for iframe/blob preview. */
-export function rewriteThemeUrls(html) {
+/** Relative BLAST asset paths → /theme/... (or absolute origin/theme/...) for preview. */
+export function rewriteThemeUrls(html, origin = "") {
   if (typeof html !== "string" || !html) return html;
+
+  const base = origin
+    ? `${String(origin).replace(/\/$/, "")}/theme`
+    : "/theme";
+
+  // Already rewritten with this base, absolute http(s), data:, or hash — skip.
+  const skip = new RegExp(
+    `^(?:${escapeRegExp(base)}/|https?:|data:|#)`,
+    "i"
+  );
 
   let out = html;
 
-  // href="styles.css" | href='custom.css' (not already /theme/ or http)
   out = out.replace(
-    /\b(href|src)=(["'])(?!\/theme\/|https?:|data:|#)(styles\.css|custom\.css)\2/gi,
-    `$1=$2${THEME_BASE}/$3$2`
-  );
-
-  // static/... and images/... under href/src (incl. svg <use href>)
-  out = out.replace(
-    /\b(href|src)=(["'])(?!\/theme\/|https?:|data:|#)((?:static|images)\/[^"']+)\2/gi,
-    `$1=$2${THEME_BASE}/$3$2`
+    /\b(href|src)=(["'])([^"']+)\2/gi,
+    (match, attr, quote, url) => {
+      if (skip.test(url) || url.startsWith("/theme/")) {
+        // Absolute /theme/... → origin/theme/... when origin provided
+        if (origin && url.startsWith("/theme/")) {
+          return `${attr}=${quote}${String(origin).replace(/\/$/, "")}${url}${quote}`;
+        }
+        return match;
+      }
+      if (/^(styles\.css|custom\.css)$/i.test(url)) {
+        return `${attr}=${quote}${base}/${url}${quote}`;
+      }
+      if (/^(?:static|images)\//i.test(url)) {
+        return `${attr}=${quote}${base}/${url}${quote}`;
+      }
+      return match;
+    }
   );
 
   return out;
+}
+
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }

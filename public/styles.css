@@ -116,6 +116,12 @@ body {
   letter-spacing: 0.08em;
 }
 
+.phase-budget {
+  margin: -0.35rem 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--muted, #5b616b);
+}
+
 .checklist {
   list-style: none;
   margin: 0;
@@ -489,6 +495,19 @@ input:focus {
   border: none;
   display: block;
   pointer-events: none;
+}
+
+.tiles--scope {
+  grid-template-columns: 1fr;
+}
+
+.tile--choice {
+  flex-direction: row;
+  align-items: center;
+}
+
+.tile--choice .tile-frame {
+  display: none;
 }
 
 /* ---------- Build bar ---------- */

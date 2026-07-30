@@ -35,6 +35,16 @@ describe("uswds-patterns cheatsheet (NCBI)", () => {
     assert.ok(CHEATSHEET.includes("blast-program-card__name"));
   });
 
+  it("uses placeholder icons and solid-color hero backgrounds", () => {
+    assert.ok(CHEATSHEET.includes("placeholder-icon.svg"));
+    assert.ok(!CHEATSHEET.includes("nucleotide.svg"));
+    assert.ok(!CHEATSHEET.includes("banner.webp"));
+    assert.ok(!CHEATSHEET.includes('src="images/banner'));
+    assert.match(CHEATSHEET, /background-color:#112e51/);
+    assert.match(CHEATSHEET, /light text|never dark/i);
+    assert.match(CHEATSHEET, /solid color/i);
+  });
+
   it("stays under 14KB (prompt budget)", () => {
     assert.ok(CHEATSHEET.length < 14000, `size=${CHEATSHEET.length}`);
   });
