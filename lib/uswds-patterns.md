@@ -1,46 +1,133 @@
-# USWDS 3.x quick reference
+# NCBI Design System (USWDS + NCBI theme) — Build reference
+
+## Required head / assets
+```html
+<script src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.8.2/dist/js/uswds-init.min.js"></script>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="custom.css" />
+```
+End of body:
+```html
+<script src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.8.2/dist/js/uswds.min.js"></script>
+```
+Do NOT link stock `@uswds/uswds` CSS CDN. Paths `styles.css`, `custom.css`, `static/...`, `images/...` are relative.
+
+## Color tokens (NCBI)
+- Primary `#0071bc` (buttons, links, header band)
+- Primary-dark `#205493`, primary-darker `#112e51`
+- Primary-lighter `#d9e8f6`
+- Text `#1b1b1b`, gray `#5b616b`
+- Base-lightest `#f0f0f0`, white `#fff`
+- Focus `#2491ff`, error `#cd2026`, success `#2e8540`
 
 ## Page skeleton
-- `<body>` wraps everything; order: usa-banner → header → main → footer → usa-identifier.
-- Layout containers: `usa-section`, `grid-container`, `grid-row`, `grid-col-{n}` / `desktop:grid-col-{n}`.
-- Fonts ship with USWDS: Source Sans 3 (body), Merriweather (serif accent).
+Order: skipnav → overlay → **ncbi header** → (optional **ncbi-hero**) → `<main id="maincontent">` → **ncbi-footer**.
+Layout: `grid-container`, `grid-row`, `grid-col-*` / `desktop:grid-col-*`, `usa-section`.
 
-## Color tokens (use verbatim)
-- Primary `#005ea2` (buttons, links, header band)
-- Primary-dark `#00405a` (hover)
-- Base `#71767a`, base-dark `#3d4551`, base-darkest `#1b1b1b`
-- Base-lightest `#f0f0f0` (surfaces), white `#ffffff`
-- Accent-warm `#fa9441`, accent-cool `#00bde3`
-- Error `#d54309`, warning `#ffbe2e`, success `#00a91c`, info `#00bde3`
+## RECIPE: Header (required — use this structure)
+```html
+<a class="usa-skipnav" href="#maincontent">Skip to main page content</a>
+<div class="usa-overlay"></div>
+<header class="usa-header usa-header--extended" role="banner">
+  <div class="ncbi-header">
+    <div class="ncbi-header__container">
+      <a class="ncbi-header__logo-container" href="#">
+        <img alt="NCBI home page" class="ncbi-header__logo-image"
+          src="static/img/ncbi-logos/nih-nlm-ncbi--white.svg" width="410" height="100" />
+      </a>
+      <button type="button" class="usa-menu-btn ncbi-header__hamburger-button" aria-label="Show menu">Menu</button>
+      <div class="ncbi-header__desktop-buttons">
+        <button type="button" class="usa-button usa-button--unstyled ncbi-header__desktop-button">Log in</button>
+      </div>
+    </div>
+  </div>
+  <nav aria-label="Primary navigation" class="usa-nav">
+    <div class="usa-nav__inner">
+      <ul class="usa-nav__primary usa-accordion">
+        <li class="usa-nav__primary-item"><a href="#" class="usa-link ncbi-nav__link">Home</a></li>
+        <li class="usa-nav__primary-item"><a href="#" class="usa-link ncbi-nav__link">Help</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+```
 
-## Components (class + when to use)
-- `usa-banner` — official gov site banner; ALWAYS at top of page.
-- `usa-header` `usa-header--basic` — simple site header + top nav.
-- `usa-header--extended` — mega-menu header with secondary nav row.
-- `usa-nav` / `usa-nav__primary` — primary nav inside header.
-- `usa-sidenav` — vertical sub-navigation in a sidebar.
-- `usa-hero` — full-bleed intro band with heading + CTA.
-- `usa-card` / `usa-card__container` / `__header` / `__body` / `__footer` — content card.
-- `usa-alert` `usa-alert--info|--warning|--error|--success` — inline status.
-- `usa-button` — primary CTA. Modifiers: `--secondary`, `--outline`, `--accent-cool`, `--big`, `--unstyled`.
-- `usa-form` — form wrapper. Inside: `usa-label`, `usa-input`, `usa-textarea`, `usa-select`, `usa-checkbox`, `usa-radio`.
-- `usa-table` `usa-table--borderless` `usa-table--striped` — data table.
-- `usa-accordion` — collapsible sections.
-- `usa-modal` — dialog (requires uswds.js init).
-- `usa-breadcrumb` — hierarchy trail.
-- `usa-footer` `usa-footer--big|--medium|--slim` — site footer.
-- `usa-identifier` — agency identity block; ALWAYS at bottom of page.
-- `usa-search` — search box (small/medium/big).
-- `usa-tag` — inline label/badge.
-- `usa-process-list` — numbered vertical steps.
-- `usa-step-indicator` — horizontal progress steps for wizards.
-- `usa-summary-box` — highlighted callout block.
-- `usa-collection` — list of items (news, resources).
-- `usa-icon-list` — bulleted list with icons.
+## RECIPE: Hero (use when page has search/intro band)
+```html
+<section class="ncbi-hero" aria-labelledby="ncbi-hero-heading">
+  <div class="ncbi-hero__image-container">
+    <img class="ncbi-hero__image" alt="" src="images/banner.webp" />
+    <div class="ncbi-hero__container">
+      <div class="ncbi-hero__box">
+        <h1 id="ncbi-hero-heading" class="ncbi-hero__heading ncbi-hero__heading--with-intro">Page title</h1>
+        <div class="ncbi-hero__introduction ncbi-rich-text ncbi-darker-background">
+          <p>Short intro.</p>
+          <form>
+            <label class="usa-label" for="quick-seq">Enter the sequence</label>
+            <textarea class="usa-textarea" id="quick-seq" name="query" rows="3"></textarea>
+            <button type="submit" class="usa-button">START</button>
+            <a href="#" class="usa-link">Advanced Search</a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+## RECIPE: Program cards (homepage-style grids)
+```html
+<div class="blast-programs__grid">
+  <a href="#" class="blast-program-card" aria-label="BLASTn description">
+    <div class="blast-program-card__icon" aria-hidden="true">
+      <img src="images/nucleotide.svg" alt="" height="34" />
+    </div>
+    <h3 class="blast-program-card__name">BLASTn</h3>
+    <div class="blast-program-card__desc">Short description</div>
+  </a>
+</div>
+<a href="#" class="blast-program-card blast-program-card--secondary">
+  <h3 class="blast-program-card__name">Smart BLAST</h3>
+  <div class="blast-program-card__desc">Secondary card</div>
+</a>
+```
+
+## RECIPE: Footer (required)
+```html
+<footer class="ncbi-footer ncbi-dark-background">
+  <div class="grid-container ncbi-footer__container">
+    <div class="grid-row ncbi-footer__main-content-container">
+      <address class="ncbi-footer__address ncbi-footer__column">
+        <p>National Library of Medicine<br />8600 Rockville Pike<br />Bethesda, MD 20894</p>
+      </address>
+      <ul class="usa-list usa-list--unstyled ncbi-footer__vertical-list ncbi-footer__column">
+        <li class="ncbi-footer__vertical-list-item"><a href="#" class="usa-link usa-link--alt ncbi-footer__link">Help</a></li>
+        <li class="ncbi-footer__vertical-list-item"><a href="#" class="usa-link usa-link--alt ncbi-footer__link">Accessibility</a></li>
+      </ul>
+    </div>
+    <div class="grid-row grid-col-12">
+      <ul class="ncbi-footer__bottom-links-list">
+        <li class="ncbi-footer__bottom-list-item"><a href="#" class="usa-link usa-link--alt ncbi-footer__link">NLM</a></li>
+        <li class="ncbi-footer__bottom-list-item"><a href="#" class="usa-link usa-link--alt ncbi-footer__link">NIH</a></li>
+        <li class="ncbi-footer__bottom-list-item"><a href="#" class="usa-link usa-link--alt ncbi-footer__link">HHS</a></li>
+        <li class="ncbi-footer__bottom-list-item"><a href="#" class="usa-link usa-link--alt ncbi-footer__link">USA.gov</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+```
+
+## Other USWDS pieces (nested classes required)
+- Alert: `usa-alert usa-alert--info` → `usa-alert__body` → `usa-alert__text` (also `--warning|--error|--success`, `--slim`)
+- Button: `usa-button`; modifiers `--outline`, `--unstyled`, `--secondary`
+- Form: `usa-label` + `usa-input` / `usa-textarea` / `usa-select` / `usa-checkbox` / `usa-radio`
+- Link: `usa-link` (never bare default blue-only styling as the only cue)
+- Icons: `<svg class="usa-icon"><use href="static/img/sprite.svg#search"></use></svg>`
 
 ## Do / Don't
-- Do use class names verbatim; no custom class names for the primitives above.
-- Do include `usa-banner` at top and `usa-identifier` at bottom of every page.
-- Do use USWDS color tokens; do not invent hexes.
-- Don't add custom fonts, custom CSS frameworks, or ad-hoc utility classes.
-- Don't rely on JS beyond the USWDS bundle for interactive components.
+- Do copy recipes' class trees verbatim; swap text/links only.
+- Do include `ncbi-header` and `ncbi-footer` on every built page.
+- Do use `usa-textarea` / `usa-label` for forms — never bare `<textarea>` / unstyled inputs.
+- Don't invent a text-only "official website" banner instead of NCBI header.
+- Don't use stock USWDS CSS CDN or invent hexes outside the token list.
+- Don't add custom class names for these primitives.

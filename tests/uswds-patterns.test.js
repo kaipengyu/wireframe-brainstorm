@@ -10,31 +10,32 @@ const CHEATSHEET = fs.readFileSync(
   "utf8"
 );
 
-describe("uswds-patterns cheatsheet", () => {
-  it("mentions core USWDS components", () => {
+describe("uswds-patterns cheatsheet (NCBI)", () => {
+  it("includes NCBI tokens and chrome classes", () => {
     for (const token of [
-      "usa-banner",
-      "usa-header",
-      "usa-hero",
-      "usa-nav",
-      "usa-card",
+      "#0071bc",
+      "ncbi-header",
+      "ncbi-hero",
+      "ncbi-footer",
+      "blast-program-card",
+      "usa-textarea",
       "usa-alert",
       "usa-button",
-      "usa-form",
-      "usa-table",
-      "usa-footer",
-      "usa-identifier",
-      "usa-sidenav",
+      "styles.css",
+      "custom.css",
     ]) {
       assert.ok(CHEATSHEET.includes(token), `missing ${token}`);
     }
   });
 
-  it("names USWDS color tokens", () => {
-    assert.ok(CHEATSHEET.includes("#005ea2"));
+  it("includes nested recipe markers for header/hero/footer/card", () => {
+    assert.ok(CHEATSHEET.includes("ncbi-header__logo-image"));
+    assert.ok(CHEATSHEET.includes("ncbi-hero__image-container"));
+    assert.ok(CHEATSHEET.includes("ncbi-footer__container"));
+    assert.ok(CHEATSHEET.includes("blast-program-card__name"));
   });
 
-  it("stays under 5KB (prompt budget)", () => {
-    assert.ok(CHEATSHEET.length < 5000, `size=${CHEATSHEET.length}`);
+  it("stays under 14KB (prompt budget)", () => {
+    assert.ok(CHEATSHEET.length < 14000, `size=${CHEATSHEET.length}`);
   });
 });
