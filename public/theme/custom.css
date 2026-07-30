@@ -1,0 +1,4706 @@
+/* ===================================
+   BLAST Custom Overrides
+   =================================== */
+
+/* NCBI Design System tokens (from styles.css / DS Storybook) */
+:root {
+  --ncbi-primary: #0071bc;
+  --ncbi-primary-dark: #205493;
+  --ncbi-primary-darker: #112e51;
+  --ncbi-primary-lighter: #d9e8f6;
+  --ncbi-primary-alt-lightest: #e1f3f8;
+  --ncbi-primary-alt-lighter: #c3ebfa;
+  --ncbi-text: #1b1b1b;
+  --ncbi-gray: #5b616b;
+  --ncbi-gray-light: #aeb0b5;
+  --ncbi-gray-lighter: #d6d7d9;
+  --ncbi-gray-lightest: #f1f1f1;
+  --ncbi-base-lightest: #f0f0f0;
+  --ncbi-neutral-lighter: #e6e6e6;
+  --ncbi-focus: #2491ff;
+  --ncbi-error: #cd2026;
+  --ncbi-success: #2e8540;
+  --ncbi-white: #fff;
+}
+
+/* --- "new" badge on nav items --- */
+.ncbi-nav-badge {
+  display: inline-block;
+  margin-left: 0.3em;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ncbi-white);
+  background: var(--ncbi-primary);
+  border-radius: 2px;
+  padding: 1px 4px;
+  vertical-align: super;
+  line-height: 1;
+}
+
+/* --- Hero overrides --- */
+.ncbi-hero__image-container {
+  height: 380px;
+  overflow: hidden;
+  padding: 0;
+}
+
+.ncbi-hero__image-container .ncbi-hero__container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 64rem;
+  height: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  box-sizing: border-box;
+}
+
+@media all and (min-width: 64em) {
+  .ncbi-hero__image-container .ncbi-hero__container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  /* Match .usa-nav__primary { margin-left: -1rem } so box aligns with nav links */
+  .ncbi-hero__image-container .ncbi-hero__box {
+    margin-left: -1rem;
+  }
+}
+
+.ncbi-hero__image-container .ncbi-hero__box {
+  padding: 1.25rem;
+}
+
+@media all and (min-width: 40em) {
+  .ncbi-hero__image-container .ncbi-hero__box {
+    padding: 1.5rem;
+  }
+}
+
+.ncbi-hero__heading {
+  font-size: 1.9rem;
+  line-height: 1.25;
+}
+
+.ncbi-hero__introduction.ncbi-rich-text p,
+.ncbi-hero__introduction .usa-label {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.ncbi-hero__introduction .usa-label {
+  display: block;
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.ncbi-hero__introduction .usa-textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 1rem;
+  margin-top: 0;
+}
+
+.ncbi-hero__introduction .usa-alert--error .usa-alert__text {
+  color: var(--ncbi-text);
+}
+
+@media all and (max-width: 39.99em) {
+  .ncbi-hero__image-container {
+    height: 28rem;
+  }
+}
+
+/* Tighten gap between hero and main content */
+.ncbi-hero {
+  margin-bottom: 0;
+}
+
+.ncbi-hero + main > :first-child {
+  padding-top: 1rem;
+}
+
+@media all and (min-width: 40em) {
+  .ncbi-hero + main > :first-child {
+    padding-top: 1.5rem;
+  }
+}
+
+/* --- Homepage programs (v2 layout) --- */
+.blast-programs {
+  background: var(--ncbi-white);
+  padding: 2rem 0 1.5rem;
+}
+
+.blast-programs__heading {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 1.25rem;
+}
+
+.blast-programs__grid,
+.blast-programs__grid-secondary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.625rem;
+}
+
+.blast-programs__grid-secondary {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--ncbi-neutral-lighter);
+}
+
+.blast-programs__grid-secondary--after-inline {
+  margin-top: 1.5rem;
+  padding-top: 0;
+  border-top: none;
+}
+
+.blast-genome-inline {
+  background: var(--ncbi-gray-lightest);
+  border-radius: 6px;
+  padding: 1.75rem 2rem;
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.blast-genome-inline__heading {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0;
+  text-align: center;
+}
+
+.blast-genome-inline__field {
+  width: 100%;
+  max-width: 37.5rem;
+}
+
+.blast-genome-inline .blast-genome__control {
+  width: 100%;
+}
+
+.blast-genome__dropdown--below {
+  top: 100%;
+  bottom: auto;
+  margin: 2px 0 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.blast-program-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: var(--ncbi-primary-lighter);
+  border: 1px solid var(--ncbi-primary-alt-lighter);
+  border-radius: 4px;
+  padding: 1.25rem 0.625rem 1rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.blast-program-card:hover {
+  border-color: var(--ncbi-primary);
+  background: var(--ncbi-primary-alt-lighter);
+  text-decoration: none;
+}
+
+.blast-program-card--secondary {
+  background: var(--ncbi-base-lightest);
+  border-color: var(--ncbi-gray-lighter);
+}
+
+.blast-program-card--secondary:hover {
+  border-color: var(--ncbi-primary);
+  background: var(--ncbi-primary-alt-lightest);
+}
+
+.blast-program-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 3.25rem;
+  margin-bottom: 0.625rem;
+}
+
+.blast-program-card__name {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--ncbi-primary-dark);
+  margin: 0 0 0.375rem;
+}
+
+.blast-program-card--secondary .blast-program-card__name {
+  font-size: 1rem;
+}
+
+.blast-program-card__desc {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ncbi-gray);
+}
+
+.blast-program-card:not(.blast-program-card--secondary) .blast-program-card__desc {
+  color: var(--ncbi-text);
+}
+
+.blast-program-card--secondary .blast-program-card__desc {
+  color: var(--ncbi-gray);
+  line-height: 1.375;
+}
+
+/* --- Genome search bar --- */
+.blast-genome-wrap.is-floating .blast-genome {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+  padding: 0.875rem 0 max(0.875rem, env(safe-area-inset-bottom));
+  height: auto;
+}
+
+.blast-genome-wrap:not(.is-floating) .blast-genome-anchor {
+  height: 0;
+}
+
+.blast-genome-wrap.is-floating .blast-genome-anchor {
+  pointer-events: none;
+}
+
+.blast-genome {
+  background: #fff;
+  border-top: 1px solid #d6d7d9;
+  padding: 1rem 0;
+}
+
+.blast-genome-wrap.is-floating .blast-genome .grid-container {
+  position: relative;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.blast-genome__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.blast-genome__heading {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.blast-genome__field {
+  flex: 1 1 16rem;
+  min-width: 16rem;
+  max-width: 28rem;
+}
+
+.blast-genome__control {
+  display: flex;
+  align-items: stretch;
+  flex: 0 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+
+.blast-genome__input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.blast-genome__input {
+  width: 100%;
+  height: 2.25rem;
+  margin: 0;
+  border: 1px solid #1b1b1b;
+  border-right: none;
+  border-radius: 3px 0 0 3px;
+  padding: 0 0.625rem;
+  font-size: 1rem;
+  line-height: 1.25;
+  box-sizing: border-box;
+}
+
+.blast-genome__input:focus {
+  outline: 0.25rem solid #2491ff;
+  outline-offset: 0;
+  z-index: 1;
+}
+
+.blast-genome__button.usa-button {
+  height: 2.25rem;
+  min-height: 2.25rem;
+  margin: 0;
+  padding: 0 1.25rem;
+  line-height: 1;
+  border-radius: 0 3px 3px 0;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blast-genome__dropdown {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  margin: 0 0 2px;
+  padding: 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #d6d7d9;
+  border-radius: 4px;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.12);
+  z-index: 100;
+}
+
+.blast-genome__dropdown-label {
+  padding: 0.5rem 0.75rem 0.25rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: #5b616b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.blast-genome__dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  background: transparent;
+  font-size: 0.8125rem;
+  text-align: left;
+  cursor: pointer;
+  color: #1b1b1b;
+}
+
+.blast-genome__dropdown-item:hover {
+  background: #d9e8f6;
+}
+
+.blast-genome__error {
+  color: #cd2026;
+  font-size: 0.8125rem;
+  margin: 0.5rem auto 0;
+  max-width: 48rem;
+  text-align: center;
+}
+
+@media all and (max-width: 64em) {
+  .blast-programs__grid,
+  .blast-programs__grid-secondary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media all and (max-width: 40em) {
+  .blast-programs__grid,
+  .blast-programs__grid-secondary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .blast-genome__row {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: none;
+    gap: 0.75rem;
+  }
+
+  .blast-genome__field {
+    flex: 0 0 auto;
+    max-width: none;
+  }
+
+  .blast-genome__heading {
+    white-space: normal;
+    font-size: 1.125rem;
+    line-height: 1.2;
+  }
+
+  .blast-genome-wrap.is-floating .blast-genome__error:not(.is-visible) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* --- Footer spacing --- */
+.ncbi-footer {
+  margin-top: 0;
+}
+
+main > .usa-section:last-child {
+  padding-bottom: 1.5rem;
+}
+
+@media all and (min-width: 40em) {
+  main > .usa-section:last-child {
+    padding-bottom: 2rem;
+  }
+}
+
+/* --- TOBI search page (search.html) --- */
+.ncbi-blast-search-wrap {
+  padding: 1.5rem 1rem 2rem;
+}
+
+.ncbi-blast-app {
+  font-family: Roboto, "Public Sans", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ncbi-text);
+}
+
+.ncbi-blast-app .usa-form.usa-form--large {
+  max-width: none;
+}
+
+.ncbi-page-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ncbi-primary-dark);
+  margin: 0 0 0.25rem;
+}
+
+.ncbi-program-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.ncbi-program-description {
+  text-align: left;
+  font-size: 1.125rem;
+  color: var(--ncbi-gray);
+  margin: 0;
+  line-height: 1.55;
+  flex: 1 1 16rem;
+  max-width: 42rem;
+}
+
+.ncbi-blast-app__step-label {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ncbi-text);
+}
+
+.ncbi-blast-app__hint,
+.ncbi-blast-app .usa-hint {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ncbi-gray);
+}
+
+.ncbi-blast-app__meta {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ncbi-gray);
+}
+
+.ncbi-blast-app__error {
+  font-size: 0.875rem;
+  color: var(--ncbi-error);
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.ncbi-blast-app__error[hidden] {
+  display: none !important;
+}
+
+/* Match .usa-input from styles.css — bundle has no .usa-select rules (@uswds/uswds@3.8.2) */
+select.usa-select {
+  font-family: Roboto, "Roboto", "Helvetica Neue", Arial, Tahoma;
+  font-size: 1.01rem;
+  line-height: 1.3;
+  border-width: 1px;
+  border-color: #323a45;
+  border-style: solid;
+  appearance: none;
+  border-radius: 0;
+  color: var(--ncbi-text);
+  display: block;
+  height: 2.5rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  padding-right: 2rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background-color: var(--ncbi-white);
+  background-image: url("static/img/uswds/unfold_more.svg"), linear-gradient(transparent, transparent);
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 1.25rem;
+}
+
+select.usa-select[multiple] {
+  height: auto;
+  background-image: none;
+  padding-right: 0.5rem;
+}
+
+/* USWDS 3.8.2 checkbox + radio — bundle has no component rules (@uswds/uswds@3.8.2) */
+.usa-checkbox__label,
+.usa-radio__label {
+  font-family: Roboto, "Roboto", "Helvetica Neue", Arial, Tahoma;
+  font-size: 1.01rem;
+  line-height: 1.3;
+}
+
+.usa-checkbox {
+  background: var(--ncbi-white);
+}
+
+.usa-checkbox__label {
+  color: var(--ncbi-text);
+  cursor: pointer;
+  display: inherit;
+  font-weight: normal;
+  margin-top: 0.75rem;
+  padding-left: 2rem;
+  position: relative;
+}
+
+.usa-checkbox__label::before {
+  background: var(--ncbi-white);
+  box-shadow: 0 0 0 2px var(--ncbi-text);
+  border-radius: 2px;
+  content: " ";
+  display: block;
+  height: 1.25rem;
+  left: 0;
+  margin-left: 2px;
+  margin-top: 0.064rem;
+  position: absolute;
+  width: 1.25rem;
+}
+
+.usa-checkbox__input {
+  position: absolute;
+  left: -999em;
+  right: auto;
+}
+
+.usa-checkbox__input:focus + [class*="__label"]::before {
+  outline: 0.25rem solid var(--ncbi-focus);
+  outline-offset: 0.25rem;
+}
+
+.usa-checkbox__input:checked + [class*="__label"]::before {
+  background-color: var(--ncbi-primary);
+  background-image: url("static/img/uswds/correct8.svg"), linear-gradient(transparent, transparent);
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: 0.75rem auto;
+  box-shadow: 0 0 0 2px var(--ncbi-primary);
+}
+
+.usa-checkbox__input:disabled + [class*="__label"],
+.usa-checkbox__input[aria-disabled="true"] + [class*="__label"] {
+  color: var(--ncbi-gray);
+  cursor: not-allowed;
+}
+
+.usa-checkbox__input:disabled + [class*="__label"]::before,
+.usa-checkbox__input[aria-disabled="true"] + [class*="__label"]::before {
+  background-color: var(--ncbi-white);
+  box-shadow: 0 0 0 2px var(--ncbi-gray);
+}
+
+.usa-checkbox__input:checked:disabled + [class*="__label"]::before,
+.usa-checkbox__input:checked[aria-disabled="true"] + [class*="__label"]::before {
+  background-color: var(--ncbi-gray);
+  box-shadow: 0 0 0 2px var(--ncbi-gray);
+}
+
+.usa-checkbox__input:indeterminate + [class*="__label"]::before,
+.usa-checkbox__input[data-indeterminate] + [class*="__label"]::before {
+  background-color: var(--ncbi-primary);
+  background-image: url("static/img/uswds/checkbox-indeterminate.svg"), linear-gradient(transparent, transparent);
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: 0.75rem auto;
+  box-shadow: 0 0 0 2px var(--ncbi-primary);
+}
+
+.usa-radio {
+  background: var(--ncbi-white);
+}
+
+.usa-radio__label {
+  color: var(--ncbi-text);
+  cursor: pointer;
+  display: inherit;
+  font-weight: normal;
+  margin-top: 0.75rem;
+  padding-left: 2rem;
+  position: relative;
+}
+
+.usa-radio__label::before {
+  background: var(--ncbi-white);
+  box-shadow: 0 0 0 2px var(--ncbi-text);
+  border-radius: 99rem;
+  content: " ";
+  display: block;
+  height: 1.25rem;
+  left: 0;
+  margin-left: 2px;
+  margin-top: 0.064rem;
+  position: absolute;
+  width: 1.25rem;
+}
+
+.usa-radio__input {
+  position: absolute;
+  left: -999em;
+  right: auto;
+}
+
+.usa-radio__input:focus + [class*="__label"]::before {
+  outline: 0.25rem solid var(--ncbi-focus);
+  outline-offset: 0.25rem;
+}
+
+.usa-radio__input:checked + [class*="__label"]::before {
+  background-color: var(--ncbi-primary);
+  box-shadow: 0 0 0 2px var(--ncbi-primary), inset 0 0 0 2px var(--ncbi-white);
+}
+
+.usa-radio__input:disabled + [class*="__label"],
+.usa-radio__input[aria-disabled="true"] + [class*="__label"] {
+  color: var(--ncbi-gray);
+  cursor: not-allowed;
+}
+
+.usa-radio__input:disabled + [class*="__label"]::before,
+.usa-radio__input[aria-disabled="true"] + [class*="__label"]::before {
+  background-color: var(--ncbi-white);
+  box-shadow: 0 0 0 2px var(--ncbi-gray);
+}
+
+.usa-radio__input:checked:disabled + [class*="__label"]::before,
+.usa-radio__input:checked[aria-disabled="true"] + [class*="__label"]::before {
+  background-color: var(--ncbi-gray);
+  box-shadow: 0 0 0 2px var(--ncbi-gray), inset 0 0 0 2px var(--ncbi-white);
+}
+
+.ncbi-hit-checkbox.usa-checkbox {
+  background: transparent;
+}
+
+.ncbi-hit-checkbox .usa-checkbox__label {
+  margin-top: 0;
+}
+
+.ncbi-blast-app__form-card {
+  border: 1px solid var(--ncbi-gray-lighter);
+  border-radius: 0.25rem;
+  background: var(--ncbi-white);
+  overflow: hidden;
+}
+
+.ncbi-blast-app__form-section {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--ncbi-gray-lightest);
+}
+
+.ncbi-blast-app__form-section:last-child {
+  border-bottom: none;
+}
+
+.ncbi-blast-app__step-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.625rem;
+  flex-wrap: wrap;
+}
+
+.ncbi-blast-app__step-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5625rem;
+}
+
+.margin-bottom-105 {
+  margin-bottom: 0.875rem;
+}
+
+.ncbi-blast-app__step-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ncbi-blast-app__step {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--ncbi-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--ncbi-white);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.ncbi-blast-app__accordion-toggle {
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  background: var(--ncbi-gray-lightest);
+  border: none;
+  border-bottom: 1px solid var(--ncbi-gray-lighter);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ncbi-gray);
+  font-family: inherit;
+}
+
+.ncbi-blast-app__accordion-toggle .ncbi-blast-app__hint {
+  font-weight: 400;
+  margin-left: 0.25rem;
+}
+
+.ncbi-blast-app textarea.usa-textarea,
+.ncbi-blast-app input.usa-input,
+.ncbi-blast-app select.usa-select {
+  font-size: 1rem;
+  max-width: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ncbi-blast-app input.usa-input,
+.ncbi-blast-app select.usa-select {
+  height: 2.5rem;
+  margin-top: 0;
+}
+
+.ncbi-blast-app__adv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.125rem;
+  align-items: end;
+}
+
+.ncbi-blast-app__adv-field .usa-label {
+  display: block;
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  color: var(--ncbi-text);
+}
+
+.ncbi-blast-app__adv-field .usa-hint {
+  font-weight: 400;
+}
+
+.ncbi-blast-app textarea.ncbi-blast-app__mono {
+  font-family: "Roboto Mono", ui-monospace, monospace;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  min-height: 10.5rem;
+}
+
+.ncbi-blast-app__upload-row {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.ncbi-blast-app__task-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5625rem;
+}
+
+.ncbi-blast-app__task-option {
+  min-width: 0;
+}
+
+.ncbi-blast-app__task-option .usa-radio__label {
+  margin-top: 0;
+}
+
+.ncbi-blast-app__task-option .usa-radio__label.ncbi-blast-app__task-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.75rem 0.875rem;
+}
+
+.ncbi-blast-app__task-option .usa-radio__label.ncbi-blast-app__task-card::before {
+  position: static;
+  margin-left: 0;
+  margin-top: 0.125rem;
+  flex-shrink: 0;
+}
+
+.ncbi-blast-app__task-card {
+  border: 2px solid var(--ncbi-gray-lighter);
+  border-radius: 0.25rem;
+  padding: 0.75rem 0.875rem;
+  cursor: pointer;
+  text-align: left;
+  background: var(--ncbi-white);
+  display: block;
+  transition: border-color 0.12s, background-color 0.12s;
+  font-family: inherit;
+  width: 100%;
+}
+
+.ncbi-blast-app__task-option .usa-radio__input:checked + .usa-radio__label.ncbi-blast-app__task-card {
+  border-color: var(--ncbi-primary);
+  background: var(--ncbi-primary-lighter);
+}
+
+.ncbi-blast-app__task-title {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ncbi-text);
+}
+
+.ncbi-blast-app__task-option .usa-radio__input:checked + .usa-radio__label .ncbi-blast-app__task-title {
+  color: var(--ncbi-primary-darker);
+}
+
+.ncbi-blast-app__task-sub {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ncbi-gray);
+  margin-top: 0.125rem;
+}
+
+.ncbi-blast-app__pill {
+  height: 2rem;
+  padding: 0 0.75rem;
+  background: none;
+  border: 1px solid var(--ncbi-gray-lighter);
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--ncbi-gray);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ncbi-blast-app__upload-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ncbi-primary);
+  cursor: pointer;
+}
+
+.ncbi-blast-app__toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.ncbi-blast-app__actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.ncbi-blast-app__actions .usa-button {
+  height: 2.5rem;
+  min-height: 2.5rem;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.ncbi-blast-app .usa-button.usa-button--outline.ncbi-blast-app__btn-secondary {
+  font-size: 0.875rem;
+  padding: 0 1rem;
+  box-shadow: inset 0 0 0 2px var(--ncbi-primary);
+  color: var(--ncbi-primary);
+}
+
+.ncbi-blast-app .usa-button.usa-button--outline.ncbi-blast-app__btn-secondary:hover {
+  background-color: var(--ncbi-primary);
+  color: var(--ncbi-white);
+}
+
+.usa-button.ncbi-button-blast,
+.ncbi-blast-app .usa-button.ncbi-button-blast.ncbi-blast-app__btn-blast {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  padding: 0 1.5rem;
+  border-radius: 4px;
+  color: var(--ncbi-white);
+  border: none;
+  box-shadow: none;
+}
+
+.ncbi-blast-app .usa-button.ncbi-button-blast:disabled,
+.ncbi-blast-app .usa-button.ncbi-button-blast[disabled],
+.ncbi-blast-app .usa-button.ncbi-button-blast[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ncbi-blast-app code {
+  font-family: "Roboto Mono", ui-monospace, monospace;
+  font-size: 0.8125rem;
+}
+
+.ncbi-blast-app__recent {
+  margin-top: 1.75rem;
+}
+
+.ncbi-blast-app__recent-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ncbi-text);
+  margin-bottom: 0.625rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ncbi-blast-app__recent-view-all {
+  margin-left: auto;
+  font-weight: 400;
+}
+
+.ncbi-blast-app__recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem;
+}
+
+.ncbi-blast-app__recent-item {
+  border: 1px solid var(--ncbi-gray-lighter);
+  border-radius: 0.25rem;
+  padding: 0.6rem 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  cursor: pointer;
+  background: #fff;
+  font-size: 0.875rem;
+}
+
+.ncbi-blast-app__recent-item strong {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.ncbi-blast-app__recent-body {
+  flex: 1;
+}
+
+.ncbi-blast-app__icon-muted {
+  fill: var(--ncbi-gray);
+}
+
+.ncbi-blast-app__icon-primary {
+  fill: var(--ncbi-primary);
+}
+
+.ncbi-blast-app__icon-error {
+  fill: var(--ncbi-error);
+}
+
+.ncbi-blast-app__icon-light {
+  fill: var(--ncbi-gray-light);
+}
+
+.fade-up {
+  animation: tobiFadeUp 0.25s ease both;
+}
+
+@keyframes tobiFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 39.99em) {
+  .ncbi-program-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ncbi-program-description {
+    max-width: none;
+    flex: none;
+    width: 100%;
+  }
+
+  .ncbi-blast-app__task-grid,
+  .ncbi-blast-app__adv-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.ncbi-blast-advanced .icon-primary {
+  fill: var(--ncbi-primary);
+  color: var(--ncbi-primary);
+}
+
+/* --- Advanced BLAST search (search2.html) --- */
+.ncbi-blast-advanced .usa-form.usa-form--large {
+  max-width: none;
+}
+
+.ncbi-program-toolbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.ncbi-blast-advanced .ncbi-toolbar-btn.usa-button {
+  font-size: 0.875rem;
+  line-height: 1.2;
+  padding: 0.35rem 0.65rem;
+  margin: 0;
+}
+
+@media (max-width: 39.99em) {
+  .ncbi-program-toolbar__actions {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+.ncbi-stepper {
+  margin: 0;
+  padding: 0;
+}
+
+.ncbi-stepper__step {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  align-items: stretch;
+  scroll-margin-top: 1rem;
+  scroll-margin-bottom: 5rem;
+}
+
+.ncbi-stepper__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 2rem;
+  min-height: 100%;
+  padding-top: 0.85rem;
+  justify-content: flex-start;
+}
+
+.ncbi-stepper__counter {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 50%;
+  background-color: var(--ncbi-primary-darker);
+  color: var(--ncbi-white);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.625rem;
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--ncbi-white);
+}
+
+.ncbi-stepper__connector {
+  flex: 1 1 auto;
+  width: 2px;
+  min-height: 0.25rem;
+  margin: 0 0 -0.85rem;
+  border-radius: 1px;
+  background-color: var(--ncbi-gray-lighter);
+}
+
+.ncbi-stepper__step:last-child .ncbi-stepper__connector {
+  display: none;
+}
+
+.ncbi-stepper__main {
+  min-width: 0;
+  padding-bottom: 1.125rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.ncbi-stepper__step:last-child .ncbi-stepper__main {
+  padding-bottom: 0;
+}
+
+#step-nav-program .usa-fieldset,
+#ncbi-step-wrap-search-set .usa-fieldset,
+.ncbi-blast-advanced .usa-fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+body.blast2seq .ncbi-blast-advanced #ncbi-subject-panel {
+  display: block;
+  margin-top: 1.5rem;
+}
+
+body:not(.blast2seq) .ncbi-blast-advanced #ncbi-subject-panel {
+  display: none;
+}
+
+body.blast2seq .ncbi-blast-advanced #ncbi-step-wrap-search-set {
+  display: none;
+}
+
+/* USWDS tooltip (not in compiled styles.css) — popup for help/info icons */
+/* Accordion content uses overflow:auto; allow tooltips to escape */
+.ncbi-blast-advanced .usa-accordion__content {
+  overflow: visible;
+}
+
+.usa-tooltip {
+  display: inline-block;
+  position: relative;
+}
+
+.usa-tooltip__trigger {
+  cursor: pointer;
+}
+
+.usa-tooltip__trigger > svg {
+  display: block;
+  pointer-events: none;
+}
+
+.usa-tooltip__body,
+.usa-tooltip__body--top {
+  transition: opacity 0.08s ease-in-out;
+  background-color: var(--ncbi-gray-cool-dark, #1b1b1b);
+  border-radius: 0.25rem;
+  color: var(--ncbi-white, #f0f0f0);
+  display: none;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  opacity: 0;
+  padding: 0.5rem 0.75rem;
+  /* explicit width — absolute + width:auto shrinks to icon wrapper */
+  width: 20rem;
+  max-width: min(20rem, calc(100vw - 2rem));
+  white-space: normal;
+  text-align: left;
+  z-index: 100000;
+  position: absolute;
+}
+
+.usa-tooltip__body--top::after,
+.usa-tooltip__body::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid var(--ncbi-gray-cool-dark, #1b1b1b);
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  margin-left: -5px;
+}
+
+.usa-tooltip__body--top::before,
+.usa-tooltip__body::before {
+  content: "";
+  display: block;
+  position: absolute;
+}
+
+.usa-tooltip__body--wrap {
+  width: 20rem;
+  max-width: min(20rem, calc(100vw - 2rem));
+  white-space: normal;
+  text-align: left;
+}
+
+.usa-tooltip__body.is-set {
+  display: block;
+}
+
+.usa-tooltip__body.is-visible {
+  opacity: 1;
+}
+
+.usa-tooltip__body--top::before {
+  top: 100%;
+  height: 5px;
+  left: 0;
+  right: 0;
+}
+
+.usa-tooltip__body--bottom::before {
+  bottom: 100%;
+  height: 5px;
+  left: 0;
+  right: 0;
+}
+
+.usa-tooltip__body--bottom::after {
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 5px solid var(--ncbi-gray-cool-dark, #1b1b1b);
+  border-top: 0;
+  bottom: auto;
+  top: -5px;
+}
+
+.usa-tooltip__body--right::before {
+  right: 100%;
+  bottom: 0;
+  top: 0;
+  width: 5px;
+}
+
+.usa-tooltip__body--right::after {
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-right: 5px solid var(--ncbi-gray-cool-dark, #1b1b1b);
+  border-left: 0;
+  right: auto;
+  top: 50%;
+  bottom: 0;
+  left: -5px;
+  margin: -5px 0 0;
+}
+
+.usa-tooltip__body--left::before {
+  left: 100%;
+  bottom: 0;
+  top: 0;
+  width: 5px;
+}
+
+.usa-tooltip__body--left::after {
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 5px solid var(--ncbi-gray-cool-dark, #1b1b1b);
+  border-right: 0;
+  right: -5px;
+  top: 50%;
+  bottom: 0;
+  left: auto;
+  margin: -5px 0 0;
+}
+
+.ncbi-label-with-help {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.25rem;
+}
+
+.ncbi-label-with-help:has(.ncbi-input-heading) {
+  margin-top: 1.25rem;
+}
+
+.ncbi-label-with-help > .usa-label,
+.ncbi-label-with-help > .ncbi-algo-field__label {
+  margin: 0;
+}
+
+.ncbi-label-with-help > .usa-tooltip {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.ncbi-help-icon,
+.ncbi-db-help-icon {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  flex-shrink: 0;
+  text-decoration: none;
+  padding: 0;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.ncbi-help-icon:hover,
+.ncbi-db-help-icon:hover {
+  text-decoration: none;
+  background: transparent;
+}
+
+.ncbi-help-icon .usa-icon,
+.ncbi-db-help-icon .usa-icon {
+  color: var(--ncbi-primary);
+  /* size-2 not in compiled styles.css — lock help/info icons to one size */
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+.ncbi-help-icon:hover .usa-icon,
+.ncbi-db-help-icon:hover .usa-icon {
+  color: var(--ncbi-primary-dark);
+}
+
+.ncbi-query-input-combo {
+  border: 1px solid var(--ncbi-gray);
+  background: var(--ncbi-white);
+  margin-top: 0.25rem;
+}
+
+.ncbi-query-input-combo:focus-within {
+  outline: 0.25rem solid var(--ncbi-focus);
+  outline-offset: 0;
+}
+
+.ncbi-query-input-combo.is-dragover {
+  outline: 0.25rem solid var(--ncbi-focus);
+  background: var(--ncbi-primary-lighter);
+}
+
+.ncbi-query-input-combo .ncbi-query-textarea {
+  border: none;
+  margin: 0;
+  border-radius: 0;
+  display: block;
+  width: 100%;
+  max-width: none;
+  font-family: "Roboto Mono", ui-monospace, monospace;
+  font-size: 0.9375rem;
+}
+
+.ncbi-query-input-combo .ncbi-query-textarea:focus {
+  outline: none;
+}
+
+.ncbi-query-input-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--ncbi-gray-lighter);
+  background: var(--ncbi-base-lightest);
+  font-size: 0.85rem;
+}
+
+.ncbi-query-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--ncbi-primary);
+  font-weight: 700;
+  cursor: pointer;
+  margin: 0;
+}
+
+.ncbi-query-upload-btn:hover {
+  color: var(--ncbi-primary-dark);
+}
+
+.ncbi-query-upload-btn input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.ncbi-query-upload-hint {
+  color: var(--ncbi-gray);
+}
+
+.ncbi-query-file-name {
+  color: var(--ncbi-success);
+  font-weight: 600;
+}
+
+.ncbi-letter-count {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ncbi-gray);
+  white-space: nowrap;
+}
+
+.ncbi-letter-count.is-over {
+  color: var(--ncbi-secondary-dark, #b50909);
+}
+
+.ncbi-accordion--subtle .usa-checkbox,
+.ncbi-accordion--subtle .usa-radio {
+  background: transparent !important;
+}
+
+.ncbi-accordion--subtle .usa-accordion__button {
+  background-color: var(--ncbi-base-lightest);
+  color: var(--ncbi-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+}
+
+.ncbi-accordion--subtle .usa-accordion__button:hover,
+.ncbi-accordion--subtle .usa-accordion__button[aria-expanded="true"] {
+  background-color: var(--ncbi-neutral-lighter);
+}
+
+.ncbi-accordion--subtle .usa-accordion__content {
+  padding: 0.75rem 1rem;
+  background-color: var(--ncbi-gray-lightest);
+  border: 1px solid var(--ncbi-neutral-lighter);
+  border-top: none;
+}
+
+.ncbi-blast-program__tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-bottom: 2px solid var(--ncbi-gray-lighter);
+  margin: 0;
+  padding: 0;
+}
+
+.ncbi-blast-program__tab {
+  appearance: none;
+  margin: 0 0 -2px;
+  padding: 0.65rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ncbi-gray);
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0.25rem 0.25rem 0 0;
+  cursor: pointer;
+}
+
+.ncbi-blast-program__tab:hover {
+  color: var(--ncbi-primary-dark);
+  background-color: var(--ncbi-primary-lighter);
+}
+
+.ncbi-blast-program__tab[aria-selected="true"] {
+  color: var(--ncbi-primary-darker);
+  border-bottom-color: var(--ncbi-primary);
+  background-color: var(--ncbi-white);
+}
+
+.ncbi-blast-program__tab:focus-visible {
+  outline: 0.25rem solid var(--ncbi-focus);
+  outline-offset: 0.125rem;
+}
+
+.ncbi-db-view-tabs {
+  margin-top: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.ncbi-db-view-tabs .ncbi-db-view-tab {
+  font-size: 0.9rem;
+}
+
+.ncbi-db-view-panel {
+  padding-top: 0.25rem;
+}
+
+.ncbi-db-common-list .usa-radio + .usa-radio,
+.ncbi-db-all-group__options .usa-radio + .usa-radio {
+  margin-top: 0.35rem;
+}
+
+.ncbi-db-all-scroll {
+  max-height: 16rem;
+  overflow-y: auto;
+  border: 1px solid var(--ncbi-gray-lighter);
+  background: var(--ncbi-white);
+  padding: 0.75rem 1rem;
+}
+
+.ncbi-db-all-group + .ncbi-db-all-group {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ncbi-neutral-lighter);
+}
+
+.ncbi-db-all-group__title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ncbi-gray);
+  margin: 0 0 0.5rem;
+}
+
+.ncbi-db-choice-row {
+  background: transparent;
+  border: none;
+  border-left: none;
+  padding: 0;
+  border-radius: 0;
+  margin-top: 0.5rem;
+}
+
+#ncbi-max-seq-group,
+#ncbi-org-group {
+  padding-bottom: 1rem;
+}
+
+#blast-optimize-label,
+label[for="max-seq"].usa-hint,
+label[for="organism"].usa-hint {
+  font-weight: 600;
+}
+
+.ncbi-db-primary-fields .ncbi-blast-advanced__divider--tight {
+  margin: 1.25rem 0 1rem;
+}
+
+#ncbi-max-seq-group .usa-select {
+  max-width: 8rem;
+}
+
+.ncbi-db-choice-row #ncbi-db-help-text {
+  margin-top: 0.625rem;
+  margin-bottom: 0;
+  font-size: 0.875rem;
+  color: var(--ncbi-gray);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.ncbi-db-choice-row #ncbi-db-help-text .usa-link {
+  white-space: nowrap;
+}
+
+.ncbi-db-selection-block {
+  margin-top: 0.25rem;
+}
+
+#ncbi-db-shortcut-hint {
+  font-size: 0.875rem;
+  color: var(--ncbi-gray);
+}
+
+.ncbi-db-shortcut-trigger {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: var(--ncbi-primary);
+  text-decoration: underline;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+
+.ncbi-db-shortcut-trigger:hover {
+  color: var(--ncbi-primary-dark);
+}
+
+.ncbi-db-shortcut-trigger:focus,
+.ncbi-db-shortcut-trigger:focus-visible {
+  outline: 0.25rem solid var(--ncbi-focus);
+  outline-offset: 0.125rem;
+}
+
+.ncbi-db-selection-block .usa-radio__input:focus + .usa-radio__label::before,
+.ncbi-db-selection-block .usa-radio__input:focus-visible + .usa-radio__label::before,
+.ncbi-db-selection-block .usa-checkbox__input:focus + .usa-checkbox__label::before,
+.ncbi-db-selection-block .usa-checkbox__input:focus-visible + .usa-checkbox__label::before {
+  outline: 0.25rem solid var(--ncbi-focus);
+  outline-offset: 0.25rem;
+}
+
+.ncbi-db-desc-popover {
+  position: fixed;
+  z-index: 300;
+  max-width: 20rem;
+  width: max-content;
+  padding: 0.75rem 0.875rem;
+  background: var(--ncbi-white);
+  border: 1px solid var(--ncbi-gray-lighter);
+  border-radius: 0.25rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.ncbi-db-desc-popover[hidden] {
+  display: none;
+}
+
+.ncbi-db-desc-popover__title {
+  margin: 0 0 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ncbi-text);
+}
+
+.ncbi-db-desc-popover__desc {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ncbi-gray);
+}
+
+.ncbi-db-desc-popover__more {
+  font-size: 0.8125rem;
+}
+
+.ncbi-experimental-db-panel {
+  margin: 0.25rem 0 0.25rem 1.75rem;
+}
+
+.ncbi-experimental-db-panel .ncbi-exp-db-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.ncbi-experimental-db-panel .usa-checkbox__label {
+  font-size: 0.9375rem;
+}
+
+#ncbi-max-seq-group > .usa-label,
+#ncbi-org-group > .usa-label,
+#ncbi-exclude-limit-group > .usa-label,
+#ncbi-entrez-group > .usa-label {
+  font-weight: 600;
+  margin-bottom: 0.375rem;
+  display: block;
+  color: var(--ncbi-text);
+}
+
+#ncbi-filters-body .usa-hint {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ncbi-gray);
+  margin: 0 0 0.375rem;
+  max-width: none;
+}
+
+#ncbi-org-group > .usa-input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 0.25rem;
+}
+
+.ncbi-org-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.15rem;
+}
+
+.ncbi-org-extra-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+
+.ncbi-org-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ncbi-org-row--stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.ncbi-org-extra-list .ncbi-org-row--stacked {
+  margin-top: 0.75rem;
+}
+
+.ncbi-org-row__input-line {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ncbi-org-row__input-line .usa-input {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.ncbi-org-row--stacked .ncbi-org-row__exclude {
+  margin: 0;
+  align-self: flex-start;
+  justify-content: flex-start;
+}
+
+.ncbi-org-row--stacked .ncbi-org-row__remove {
+  margin: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.ncbi-org-row--stacked .ncbi-org-row__remove .usa-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.ncbi-org-row .usa-input {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.ncbi-org-row__exclude {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin: 0 0 0.75rem;
+  padding: 0;
+}
+
+.ncbi-org-row__exclude .usa-checkbox__label,
+.ncbi-blast-results__filter-field .ncbi-org-row__exclude .usa-checkbox__label,
+.ncbi-blast-results2__sidepanel-section .ncbi-org-row__exclude .usa-checkbox__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  line-height: 1.25;
+}
+
+.ncbi-org-row__exclude .usa-checkbox__label::before {
+  position: static !important;
+  margin: 0 !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.ncbi-org-row__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--ncbi-gray-lighter);
+  border-radius: 0.25rem;
+  background: var(--ncbi-base-lightest, #f0f0f0);
+  color: var(--ncbi-text);
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: 0 0 0.75rem;
+}
+
+.ncbi-org-row__remove:hover,
+.ncbi-org-row__remove:focus {
+  border-color: var(--ncbi-primary, #005ea2);
+  background: #fff;
+  color: var(--ncbi-primary, #005ea2);
+}
+
+.ncbi-org-row__remove .usa-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+#ncbi-optional-settings-accordion {
+  padding-top: 1rem;
+}
+
+#ncbi-add-organism {
+  margin: 0;
+  padding: 0.4rem 1rem;
+  font-size: 0.875rem;
+}
+
+#ncbi-exclude-limit-group .usa-checkbox {
+  margin-bottom: 0.25rem;
+}
+
+:not([hidden]) + #ncbi-exclude-limit-group,
+:not([hidden]) + #ncbi-entrez-group {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ncbi-gray-lighter);
+}
+
+#ncbi-entrez-group > .usa-input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.ncbi-entrez-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 0.4rem;
+  gap: 1rem;
+}
+
+.ncbi-entrez-footer .usa-link {
+  font-size: 0.875rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ncbi-blast-advanced__inline-submit {
+  margin-top: 1rem;
+  padding-left: 2.75rem;
+}
+
+.ncbi-blast-advanced__divider {
+  border: none;
+  border-top: 1px solid var(--ncbi-gray-lighter);
+  margin: 1rem 0;
+}
+
+.ncbi-optional-settings > .usa-fieldset,
+.ncbi-db-primary-fields > .usa-fieldset {
+  margin-bottom: 0.75rem;
+}
+
+.ncbi-optional-settings > .usa-label,
+.ncbi-db-primary-fields > .usa-label,
+.ncbi-optional-settings .usa-fieldset > .usa-label,
+.ncbi-db-primary-fields .usa-fieldset > .usa-label {
+  display: block;
+  float: none;
+  margin: 0 0 0.25rem;
+  padding: 0;
+  max-width: none;
+  font-weight: 700;
+  color: var(--ncbi-text);
+}
+
+.ncbi-optional-settings .usa-input,
+.ncbi-optional-settings .usa-select,
+.ncbi-db-primary-fields .usa-input,
+.ncbi-db-primary-fields .usa-select {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.ncbi-optional-settings .usa-label.margin-top-2,
+.ncbi-db-primary-fields .usa-label.margin-top-2 {
+  margin-top: 0.75rem;
+}
+
+.ncbi-optional-settings .usa-checkbox,
+.ncbi-db-primary-fields .usa-checkbox {
+  margin-top: 0;
+}
+
+.ncbi-optional-settings .ncbi-blast-advanced__divider,
+.ncbi-db-primary-fields .ncbi-blast-advanced__divider {
+  margin: 0.25rem 0 0.75rem;
+}
+
+.ncbi-blast-advanced__subrange-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ncbi-blast-advanced__subrange-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ncbi-blast-advanced__subrange-field .usa-label {
+  margin: 0;
+  white-space: nowrap;
+  line-height: 2.5rem;
+}
+
+.ncbi-optional-settings .ncbi-blast-advanced__subrange-input,
+.ncbi-db-primary-fields .ncbi-blast-advanced__subrange-input {
+  max-width: 7rem;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.ncbi-optional-settings .ncbi-blast-advanced__job-title-input,
+.ncbi-db-primary-fields .ncbi-blast-advanced__job-title-input {
+  max-width: 24rem;
+}
+
+.ncbi-optional-settings .ncbi-blast-advanced__max-seq-select,
+.ncbi-db-primary-fields .ncbi-blast-advanced__max-seq-select {
+  max-width: 16rem;
+}
+
+.ncbi-optional-settings .ncbi-blast-advanced__expect-input,
+.ncbi-db-primary-fields .ncbi-blast-advanced__expect-input {
+  max-width: 16rem;
+}
+
+.ncbi-blast-advanced .usa-button.ncbi-button-blast {
+  font-size: 1.2rem;
+  padding: 0.65rem 2.25rem;
+}
+
+.blast-action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--ncbi-white);
+  border-top: 2px solid var(--ncbi-primary);
+  z-index: 200;
+  box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.blast-action-bar.is-hidden {
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.blast-action-bar__inner {
+  max-width: 87.5rem; /* match .grid-container-widescreen */
+  margin: 0 auto;
+  padding: 0.65rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: nowrap;
+}
+
+.blast-action-bar__steps {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex: 1;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.blast-action-bar__step-segment {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+.blast-action-bar__step-segment .blast-action-bar__step-link {
+  flex: 0 1 auto;
+}
+
+.blast-action-bar__step-segment .blast-action-bar__step-arrow {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0.75rem;
+}
+
+.blast-action-bar__actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.blast-action-bar__step {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.blast-action-bar__step-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  min-width: 0;
+  white-space: normal;
+}
+
+.blast-action-bar__step-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ncbi-text);
+  line-height: 1.25;
+}
+
+.blast-action-bar__step-text:has(.blast-action-bar__step-value:not(:empty)) .blast-action-bar__step-label {
+  font-size: 0.6875rem;
+  line-height: 1.2;
+}
+
+.blast-action-bar__step-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ncbi-text);
+  line-height: 1.25;
+  max-width: 9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.blast-action-bar__step-value:empty {
+  display: none;
+}
+
+.blast-action-bar__step-link {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  color: var(--ncbi-text);
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.blast-action-bar__step-link:hover {
+  color: var(--ncbi-primary);
+  text-decoration: underline;
+}
+
+.blast-action-bar__step-link:focus-visible {
+  outline: 0.25rem solid var(--ncbi-focus);
+  outline-offset: 0.125rem;
+}
+
+.blast-action-bar__step-link:disabled,
+.blast-action-bar__step-link[aria-disabled="true"] {
+  color: var(--ncbi-gray-light);
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+.blast-action-bar__step-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--ncbi-primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ncbi-primary);
+  flex-shrink: 0;
+}
+
+.blast-action-bar__step-arrow {
+  color: var(--ncbi-text);
+  font-size: 1.15rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.blast-action-bar .ncbi-button-blast,
+.ncbi-blast-advanced .blast-action-bar .usa-button.ncbi-button-blast {
+  font-size: 1rem;
+  padding: 0.5rem 1.5rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ncbi-blast-advanced__divider--tight {
+  margin: 0.75rem 0;
+}
+
+.blast-action-bar__step-label-short {
+  display: none;
+}
+
+.blast-action-bar-spacer {
+  height: 3rem;
+}
+
+@media (max-width: 39.99em) {
+  .blast-action-bar__inner {
+    padding: 0.5rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .blast-action-bar__steps {
+    gap: 0;
+  }
+
+  .blast-action-bar__step-segment {
+    flex: 1 1 0;
+  }
+
+  .blast-action-bar__step {
+    gap: 0.25rem;
+  }
+
+  .blast-action-bar__step-label-long {
+    display: none;
+  }
+
+  .blast-action-bar__step-label-short {
+    display: inline;
+  }
+
+  .blast-action-bar__step-text:has(.blast-action-bar__step-value:not(:empty)) .blast-action-bar__step-label {
+    display: none;
+  }
+
+  .blast-action-bar__step-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+  }
+
+  .blast-action-bar__step-value {
+    max-width: none;
+    font-size: 0.8125rem;
+  }
+
+  .blast-action-bar__step-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    font-size: 0.6875rem;
+  }
+
+  .blast-action-bar .ncbi-button-blast,
+  .ncbi-blast-advanced .blast-action-bar .usa-button.ncbi-button-blast {
+    font-size: 0.875rem;
+    padding: 0.4rem 0.75rem;
+    min-width: 3.75rem;
+    letter-spacing: 0.06em;
+  }
+
+  .blast-action-bar-spacer {
+    height: 3rem;
+  }
+}
+
+/* BLAST results page (v2 ResultsScreen) */
+.ncbi-blast-result-wrap {
+  padding-top: 0.75rem;
+  padding-bottom: 2rem;
+}
+
+.ncbi-blast-app__results-banner {
+  border: 2px solid var(--ncbi-success);
+  border-radius: 0.25rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.125rem;
+  display: flex;
+  gap: 0.875rem;
+  align-items: center;
+  background: var(--ncbi-white);
+}
+
+.ncbi-blast-app__results-banner-icon {
+  color: var(--ncbi-success);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ncbi-blast-app__results-banner-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ncbi-blast-app__results-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ncbi-text);
+  margin-bottom: 0.2rem;
+}
+
+.ncbi-blast-app__stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.625rem;
+  margin-bottom: 1.125rem;
+}
+
+.ncbi-blast-app__stat-card {
+  background: var(--ncbi-white);
+  border: 1px solid var(--ncbi-gray-lighter);
+  border-radius: 0.25rem;
+  padding: 0.75rem 0.875rem;
+}
+
+.ncbi-blast-app__stat-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ncbi-gray);
+  margin-bottom: 0.2rem;
+}
+
+.ncbi-blast-app__stat-value {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  font-family: "Roboto Mono", ui-monospace, monospace;
+}
+
+.ncbi-blast-app__stat-value.is-primary {
+  color: var(--ncbi-primary);
+}
+
+.ncbi-blast-app__stat-value.is-primary-dark {
+  color: var(--ncbi-primary-dark);
+}
+
+.ncbi-blast-app__stat-value.is-success {
+  color: var(--ncbi-success);
+}
+
+.ncbi-blast-app__stat-value.is-warn {
+  color: var(--ncbi-gray);
+}
+
+.ncbi-blast-app__section-heading {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ncbi-text);
+}
+
+.ncbi-blast-app__results-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.ncbi-blast-app__results-toolbar select.usa-select {
+  font-size: 0.875rem;
+  max-width: 14rem;
+  margin-top: 0;
+  width: auto;
+}
+
+.ncbi-blast-app__hit-row {
+  border: 1px solid var(--ncbi-gray-lighter);
+  border-radius: 0.25rem;
+  margin-bottom: 0.375rem;
+  overflow: hidden;
+  background: var(--ncbi-white);
+}
+
+.ncbi-blast-app__hit-accordion {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.ncbi-blast-app__hit-accordion .usa-accordion__heading {
+  margin: 0;
+}
+
+.ncbi-blast-app__hit-accordion .usa-accordion__button {
+  background-color: var(--ncbi-white);
+  color: inherit;
+  font-weight: normal;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem 3.25rem 0.75rem 1rem;
+  text-decoration: none;
+  width: 100%;
+  border: 0;
+  position: relative;
+}
+
+.ncbi-blast-app__hit-accordion .usa-accordion__button:hover,
+.ncbi-blast-app__hit-accordion .usa-accordion__button[aria-expanded="true"] {
+  background-color: var(--ncbi-white);
+  color: inherit;
+  text-decoration: none;
+}
+
+.ncbi-blast-app__hit-accordion .usa-accordion__button:focus {
+  outline: 0.25rem solid var(--ncbi-focus);
+  outline-offset: 0;
+}
+
+.ncbi-blast-app__hit-main {
+  cursor: pointer;
+}
+
+.ncbi-blast-app__hit-badge {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ncbi-blast-app__hit-badge.is-ok {
+  color: var(--ncbi-success);
+}
+
+.ncbi-blast-app__hit-badge.is-warn {
+  color: var(--ncbi-gray);
+}
+
+.ncbi-blast-app__hit-acc {
+  font-family: "Roboto Mono", ui-monospace, monospace;
+  font-size: 0.875rem;
+  color: var(--ncbi-primary);
+  min-width: 7.25rem;
+  flex-shrink: 0;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+}
+
+.ncbi-blast-app__hit-main:hover .ncbi-blast-app__hit-acc {
+  color: var(--ncbi-primary-dark);
+  text-decoration-color: currentColor;
+}
+
+.ncbi-blast-app__hit-desc {
+  flex: 1;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--ncbi-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.ncbi-blast-app__hit-stats {
+  display: flex;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.ncbi-blast-app__hit-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-align: center;
+  min-width: 3.5rem;
+}
+
+.ncbi-blast-app__hit-stat-label {
+  display: block;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ncbi-gray);
+}
+
+.ncbi-blast-app__hit-stat-value {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-family: "Roboto Mono", ui-monospace, monospace;
+}
+
+.ncbi-blast-app__hit-stat-value.is-primary {
+  color: var(--ncbi-primary);
+}
+
+.ncbi-blast-app__results-banner-icon .usa-icon {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.ncbi-blast-app__actions .usa-button .usa-icon {
+  width: 0.8125rem;
+  height: 0.8125rem;
+  margin-right: 0.35rem;
+}
+
+.ncbi-blast-app__hit-badge .usa-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.ncbi-blast-app__hit-accordion .usa-accordion__content {
+  padding: 0.875rem 1rem 0.875rem 1rem;
+  border-top: 1px solid var(--ncbi-gray-lightest);
+  background: var(--ncbi-white);
+}
+
+.ncbi-blast-app__alignment-preview {
+  font-family: "Roboto Mono", ui-monospace, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  background: var(--ncbi-gray-lightest);
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.ncbi-blast-app__alignment-label {
+  font-family: Roboto, "Roboto", "Helvetica Neue", Arial, Tahoma;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ncbi-gray);
+  margin-bottom: 0.35rem;
+}
+
+.ncbi-blast-app__alignment-match {
+  color: var(--ncbi-success);
+}
+
+.ncbi-blast-app__hit-actions {
+  margin-top: 0.625rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* --- BLAST processing screen (processing.html) --- */
+@keyframes blastSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes blastPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.ncbi-blast-processing-wrap {
+  padding: 1.5rem 1rem 2rem;
+}
+
+.ncbi-blast-app__processing {
+  max-width: 38.75rem;
+  margin: 3rem auto 0;
+  padding: 0 1.5rem 1rem;
+  text-align: center;
+}
+
+.ncbi-blast-app__processing h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ncbi-primary-dark);
+  margin: 0 0 0.5rem;
+}
+
+.ncbi-blast-app__processing-subtitle {
+  margin: 0 auto 1rem;
+  max-width: none;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ncbi-blast-app__processing-eta {
+  font-style: italic;
+  font-weight: 700;
+  color: var(--ncbi-text);
+}
+
+.ncbi-blast-app__processing-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 0 0 1.625rem;
+  padding: 0;
+  text-align: center;
+}
+
+.ncbi-blast-app__processing-summary-item {
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border-right: 1px solid var(--ncbi-gray-lighter);
+  text-align: center;
+}
+
+.ncbi-blast-app__processing-summary-item:last-child {
+  border-right: none;
+}
+
+.ncbi-blast-app__processing-summary-item dt {
+  margin: 0 0 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ncbi-gray);
+}
+
+.ncbi-blast-app__processing-summary-item dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-family: "Roboto Mono", ui-monospace, monospace;
+  color: var(--ncbi-primary-dark);
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 39.99em) {
+  .ncbi-blast-app__processing-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .ncbi-blast-app__processing-summary-item {
+    border-right: none;
+    border-bottom: 1px solid var(--ncbi-gray-lighter);
+    padding: 0.625rem 0;
+  }
+
+  .ncbi-blast-app__processing-summary-item:last-child {
+    border-bottom: none;
+  }
+}
+
+.ncbi-blast-app__processing-spinner {
+  width: 3.625rem;
+  height: 3.625rem;
+  margin: 0 auto 1.5rem;
+  border: 4px solid var(--ncbi-primary-lighter);
+  border-top-color: var(--ncbi-primary);
+  border-radius: 50%;
+  animation: blastSpin 0.9s linear infinite;
+}
+
+.ncbi-blast-app__progress-bar {
+  background: var(--ncbi-gray-lightest);
+  border-radius: 0.25rem;
+  height: 0.5rem;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.ncbi-blast-app__progress-fill {
+  height: 100%;
+  background: var(--ncbi-primary);
+  border-radius: 0.25rem;
+  transition: width 0.38s ease;
+}
+
+.ncbi-blast-app__progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--ncbi-gray);
+}
+
+.ncbi-blast-app__processing-status {
+  animation: blastPulse 1.5s ease infinite;
+}
+
+.ncbi-blast-app__info-callout {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--ncbi-primary-alt-lightest);
+  border: 1px solid var(--ncbi-primary-alt-lighter);
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ncbi-text);
+  text-align: left;
+  display: flex;
+  gap: 0.625rem;
+  align-items: flex-start;
+}
+
+.ncbi-blast-app__info-callout p {
+  margin: 0;
+}
+
+.ncbi-blast-app__info-callout .usa-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+@media (max-width: 39.99em) {
+  .ncbi-blast-app__processing {
+    margin-top: 2rem;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 39.99em) {
+  .ncbi-blast-app__results-banner {
+    flex-wrap: wrap;
+  }
+
+  .ncbi-blast-app__actions {
+    width: 100%;
+  }
+
+  .ncbi-blast-app__stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ncbi-blast-app__hit-accordion .usa-accordion__button {
+    flex-wrap: wrap;
+  }
+
+  .ncbi-blast-app__hit-desc {
+    flex: 1 1 100%;
+    order: 3;
+    white-space: normal;
+  }
+
+  .ncbi-blast-app__hit-stats {
+    order: 4;
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .ncbi-blast-app__hit-detail {
+    padding-left: 1rem;
+  }
+}
+
+/* BLAST results rethink — sidebar filter + Descriptions table */
+.ncbi-blast-results__breadcrumb {
+  margin-bottom: 0.25rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.ncbi-blast-results .ncbi-page-title {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.ncbi-blast-results__summary-accordion {
+  margin-bottom: 0.75rem;
+}
+
+.ncbi-blast-results__summary-accordion .usa-accordion__heading {
+  font-size: inherit;
+}
+
+.ncbi-blast-results__summary-trigger {
+  background: var(--ncbi-white) !important;
+  border: 2px solid var(--ncbi-success, #00a91c) !important;
+  border-radius: 0.25rem;
+  padding: 1rem 1.25rem !important;
+  color: var(--ncbi-text) !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-image: none !important;
+}
+
+.ncbi-blast-results__summary-trigger::after {
+  display: none !important;
+  content: none !important;
+}
+
+.ncbi-blast-results__summary-trigger:hover {
+  background: #f7fcf8 !important;
+}
+
+/* Expanded: one green frame around header + details */
+.ncbi-blast-results__summary-accordion:has(.ncbi-blast-results__summary-trigger[aria-expanded="true"]) {
+  border: 2px solid var(--ncbi-success, #00a91c);
+  border-radius: 0.25rem;
+  /* visible so Download All popup is not clipped */
+  overflow: visible;
+  background: var(--ncbi-white);
+}
+
+.ncbi-blast-results__summary-trigger[aria-expanded="true"] {
+  border: none !important;
+  border-radius: 0 !important;
+  border-bottom: 1px solid #cce8d3 !important;
+  background: #f7fcf8 !important;
+}
+
+.ncbi-blast-results__summary-accordion:has(.ncbi-blast-results__summary-trigger[aria-expanded="true"])
+  .ncbi-blast-results__summary-body {
+  border: none;
+  border-radius: 0;
+  margin-top: 0;
+  background: var(--ncbi-white);
+}
+
+.ncbi-blast-results__summary-trigger-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  text-align: left;
+  min-width: 0;
+  flex: 1;
+}
+
+.ncbi-blast-results__summary-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--ncbi-primary, #005ea2);
+  padding: 0.15rem;
+  border-radius: 0.25rem;
+}
+
+.ncbi-blast-results__summary-icon-plus,
+.ncbi-blast-results__summary-icon-minus {
+  width: 2rem;
+  height: 2rem;
+}
+
+.ncbi-blast-results__summary-icon-minus {
+  display: none;
+}
+
+.ncbi-blast-results__summary-trigger[aria-expanded="true"] .ncbi-blast-results__summary-icon-plus {
+  display: none;
+}
+
+.ncbi-blast-results__summary-trigger[aria-expanded="true"] .ncbi-blast-results__summary-icon-minus {
+  display: block;
+}
+
+.ncbi-blast-results__summary-icon {
+  color: var(--ncbi-success, #00a91c);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.ncbi-blast-results__summary-icon .usa-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.ncbi-blast-results__summary-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.ncbi-blast-results__summary-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ncbi-text);
+}
+
+.ncbi-blast-results__summary-title code {
+  font-size: inherit;
+  font-weight: 700;
+  color: var(--ncbi-text);
+  background: transparent;
+  padding: 0;
+}
+
+.ncbi-blast-results__summary-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--ncbi-text);
+}
+
+.ncbi-blast-results__summary-meta-item {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem;
+  padding: 0 0.75rem;
+}
+
+.ncbi-blast-results__summary-meta-item:first-child {
+  padding-left: 0;
+}
+
+.ncbi-blast-results__summary-meta-item + .ncbi-blast-results__summary-meta-item {
+  border-left: 1px solid var(--ncbi-gray-lighter);
+}
+
+.ncbi-blast-results__summary-meta-label {
+  font-weight: 700;
+  color: var(--ncbi-gray);
+}
+
+.ncbi-blast-results__summary-meta code {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ncbi-text);
+  background: transparent;
+  padding: 0;
+}
+
+.ncbi-blast-results__summary-body {
+  border: 1px solid var(--ncbi-gray-lighter);
+  border-top: none;
+  border-radius: 0 0 0.25rem 0.25rem;
+  padding: 1rem 1.25rem 1.25rem !important;
+  background: var(--ncbi-white);
+  margin-top: -2px;
+  overflow: visible;
+}
+
+.ncbi-blast-results__summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  position: relative;
+  z-index: 20;
+}
+
+.ncbi-blast-results__job-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin: 0;
+}
+
+.ncbi-blast-results__job-meta-grid dt {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ncbi-gray);
+  margin: 0 0 0.15rem;
+}
+
+.ncbi-blast-results__job-meta-grid dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ncbi-text);
+  word-break: break-word;
+}
+
+.ncbi-blast-results__job-meta-span {
+  grid-column: 1 / -1;
+}
+
+.ncbi-blast-results__job-meta-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ncbi-blast-results__job-meta-section {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ncbi-gray-lighter);
+}
+
+.ncbi-blast-results__job-meta-section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.ncbi-blast-results__job-meta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+}
+
+.ncbi-blast-results__job-meta-row--three {
+  grid-template-columns: 12rem 8rem minmax(0, 1fr);
+}
+
+.ncbi-blast-results__job-meta-row dt {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ncbi-gray);
+  margin: 0 0 0.15rem;
+}
+
+.ncbi-blast-results__job-meta-row dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ncbi-text);
+  word-break: break-word;
+}
+
+.ncbi-blast-results__citation-link {
+  margin-left: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ncbi-blast-results__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.ncbi-blast-results__title-row .ncbi-page-title {
+  margin: 0;
+}
+
+.ncbi-blast-results__title-links {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.ncbi-blast-results__title-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ncbi-blast-results__title-link svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* Graphic Summary tab */
+.ncbi-blast-graphic__card .ncbi-blast-graphic__hints {
+  margin: 0 auto 0.15rem;
+  color: var(--ncbi-text);
+  text-align: center;
+  max-width: none;
+}
+
+.ncbi-blast-graphic__legend {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.ncbi-blast-graphic__legend-title {
+  font-weight: 600;
+}
+
+.ncbi-blast-graphic__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ncbi-blast-graphic__swatch {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 2px;
+}
+
+.ncbi-blast-graphic__tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.5rem;
+  margin: 0.75rem 0;
+  flex-wrap: wrap;
+}
+
+.ncbi-blast-graphic__card {
+  background: var(--ncbi-white);
+  border: 1px solid var(--ncbi-gray-lighter);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.ncbi-blast-graphic__title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+  text-align: center;
+}
+
+.ncbi-blast-graphic__canvas {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+}
+
+.ncbi-blast-graphic__image {
+  max-width: min(100%, 40rem);
+  height: auto;
+  display: block;
+}
+
+.ncbi-blast-graphic__svg {
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+@media (max-width: 47.99em) {
+  .ncbi-blast-results__job-meta-row,
+  .ncbi-blast-results__job-meta-row--three {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ncbi-blast-results__other-reports {
+  margin: 0.875rem 0 0;
+  font-size: 0.875rem;
+}
+
+.ncbi-blast-results__other-reports .usa-link {
+  margin-left: 0.75rem;
+}
+
+.ncbi-blast-results__summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  font-size: 0.875rem;
+  color: var(--ncbi-gray);
+}
+
+.ncbi-blast-results__status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.ncbi-blast-results__status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ncbi-blast-results__text-action {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ncbi-primary, #005ea2);
+  text-decoration: none;
+  padding: 0;
+  line-height: 1.2;
+}
+
+.ncbi-blast-results__text-action:hover {
+  text-decoration: underline;
+  color: var(--ncbi-primary-dark, #1a4480);
+}
+
+.ncbi-blast-results__zone {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.ncbi-blast-results__zone--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ncbi-blast-results__filter {
+  position: sticky;
+  top: 1rem;
+  padding: 1rem;
+  z-index: 2;
+  margin-top: 0;
+  background-color: var(--ncbi-gray-lightest);
+  border-color: var(--ncbi-gray-lighter);
+}
+
+.ncbi-blast-results__filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.ncbi-blast-results__filter-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.07rem;
+  margin-bottom: 0;
+}
+
+.ncbi-blast-results__filter-title-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+}
+
+.ncbi-blast-results__filter-close {
+  display: none;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--ncbi-text);
+}
+
+.ncbi-blast-results__filter-close .usa-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.ncbi-blast-results__filter-field-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.ncbi-blast-results__filter-field .usa-label {
+  margin-top: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ncbi-blast-results__filter-field .usa-checkbox {
+  margin-top: 0.4rem;
+  background: transparent;
+}
+
+.ncbi-blast-results__filter-field .usa-checkbox__label {
+  font-size: 0.8125rem;
+  margin-top: 0;
+  padding-left: 1.6rem;
+  line-height: 1.25;
+}
+
+.ncbi-blast-results__filter-field .usa-checkbox__label::before {
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-top: 0.05rem;
+}
+
+.ncbi-blast-results__filter-field .usa-input {
+  margin-top: 0;
+  font-size: 0.8125rem;
+  padding: 0.4rem 0.5rem;
+}
+
+.ncbi-blast-results__add-organism {
+  display: inline-block;
+  margin-top: 0;
+  font-size: 0.75rem;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--ncbi-primary, #005ea2);
+  white-space: nowrap;
+}
+
+.ncbi-blast-results__add-organism:hover {
+  text-decoration: underline;
+}
+
+.ncbi-blast-results__filter-ranges {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e6e6e6;
+}
+
+.ncbi-blast-results__range-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: var(--ncbi-text);
+}
+
+.ncbi-blast-results__range-inputs {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--ncbi-gray);
+}
+
+.ncbi-blast-results__range-inputs .usa-input {
+  max-width: none;
+  width: 100%;
+  margin-top: 0;
+  padding: 0.35rem 0.4rem;
+  font-size: 0.8125rem;
+}
+
+.ncbi-blast-results__filter-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.875rem;
+}
+
+.ncbi-blast-results__filter-actions .usa-button {
+  width: 100%;
+  margin: 0;
+  justify-content: center;
+  font-size: 0.875rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.ncbi-blast-results__main {
+  min-width: 0;
+}
+
+.ncbi-blast-results__mobile-filter-bar {
+  display: none;
+  margin-bottom: 0.75rem;
+}
+
+.ncbi-blast-results__filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ncbi-blast-results__filter-toggle .usa-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.ncbi-blast-results__filter-badge {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: inherit;
+  opacity: 0.9;
+}
+
+.ncbi-blast-results__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-bottom: 2px solid var(--ncbi-gray-lighter);
+  margin-bottom: 0.75rem;
+}
+
+.ncbi-blast-results__tab {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  padding: 0.55rem 0.85rem;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--ncbi-gray);
+  cursor: pointer;
+}
+
+.ncbi-blast-results__tab:hover {
+  color: var(--ncbi-primary, #005ea2);
+}
+
+.ncbi-blast-results__tab.is-active {
+  color: var(--ncbi-primary, #005ea2);
+  border-bottom-color: var(--ncbi-primary, #005ea2);
+}
+
+.ncbi-blast-results__tab:focus-visible {
+  outline: 0.25rem solid var(--ncbi-focus, #2491ff);
+  outline-offset: 0.125rem;
+}
+
+.ncbi-blast-results__selection-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+  margin-top: 0;
+}
+
+.ncbi-blast-results__selection-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.ncbi-blast-results__selection-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  font-size: 1.07rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ncbi-text);
+  min-width: 0;
+}
+
+.ncbi-blast-results__selection-label {
+  font-weight: 400;
+}
+
+.ncbi-blast-results__selection-count strong {
+  font-weight: 700;
+}
+
+.ncbi-blast-results__selection-hint {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--ncbi-gray);
+}
+
+.ncbi-blast-results__selection-bar.is-active .ncbi-blast-results__selection-hint {
+  display: none;
+}
+
+.ncbi-blast-results__active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.ncbi-blast-results__active-filters[hidden] {
+  display: none;
+}
+
+.ncbi-blast-results__filter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0;
+  margin-right: 0;
+  background-color: var(--ncbi-white, #fff);
+  color: var(--ncbi-text, #1b1b1b);
+  border: 1px solid var(--ncbi-gray-light, #a9aeb1);
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 600;
+}
+
+.ncbi-blast-results__filter-tag-remove {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0;
+  color: inherit;
+  min-width: 1rem;
+  text-decoration: none;
+}
+
+.ncbi-blast-results__filter-tag-remove:hover,
+.ncbi-blast-results__filter-tag-remove:visited,
+.ncbi-blast-results__filter-tag-remove:active,
+.ncbi-blast-results__filter-tag-remove:focus {
+  text-decoration: none;
+}
+
+.ncbi-blast-results__selection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.85rem;
+  align-items: center;
+}
+
+.ncbi-blast-results__selection-download {
+  margin-right: 0.25rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.ncbi-blast-results__selection-link {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ncbi-primary, #005ea2);
+  padding: 0;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.ncbi-blast-results__selection-link:hover:not(:disabled) {
+  text-decoration: underline;
+  color: var(--ncbi-primary-dark, #1a4480);
+}
+
+.ncbi-blast-results__selection-actions .usa-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+.ncbi-blast-results__show-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8125rem;
+  color: var(--ncbi-gray);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.ncbi-blast-app .ncbi-blast-results__show-label select.usa-select {
+  width: auto;
+  min-width: 3.75rem;
+  height: 2rem;
+  min-height: 2rem;
+  margin-top: 0;
+  display: inline-block;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  padding: 0 1.75rem 0 0.5rem;
+  box-sizing: border-box;
+}
+
+.ncbi-blast-results__columns-btn {
+  margin: 0;
+  padding: 0 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  height: 2rem;
+  min-height: 2rem;
+  box-sizing: border-box;
+}
+
+.ncbi-blast-results__pagination-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.ncbi-blast-results__table-title {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.ncbi-blast-results__table-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin: 0 0 0.5rem;
+}
+
+.ncbi-blast-results__table-tools-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.ncbi-blast-results__table-frame {
+  position: relative;
+  margin: 0;
+}
+
+.ncbi-blast-results__scroll-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.ncbi-blast-results__scroll-controls[hidden] {
+  display: none !important;
+}
+
+.ncbi-blast-results__scroll-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  min-width: 2rem;
+  height: 2rem;
+  min-height: 2rem;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.ncbi-blast-results__scroll-btn .usa-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+.ncbi-blast-results__scroll-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ncbi-blast-results__table-wrap {
+  margin-top: 0;
+  margin-bottom: 0;
+  overflow-x: auto;
+  border: 1px solid var(--ncbi-gray-lighter, #dfe1e2);
+  scroll-behavior: smooth;
+}
+
+.ncbi-blast-results__table {
+  margin: 0;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.ncbi-blast-results__table th,
+.ncbi-blast-results__table td {
+  vertical-align: middle;
+  white-space: nowrap;
+  border-left: 0;
+  border-right: 0;
+}
+
+.ncbi-blast-results__table td:nth-child(2),
+.ncbi-blast-results__table th:nth-child(2) {
+  white-space: normal;
+  min-width: 16rem;
+}
+
+.ncbi-blast-results__table thead th {
+  font-weight: 700;
+  background-color: #205493;
+  color: #fff;
+  border-bottom: 0;
+  border-top: 0;
+}
+
+.ncbi-blast-results__sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent !important;
+  color: #fff !important;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: none !important;
+  outline: none;
+  text-decoration: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ncbi-blast-results__sort-btn:hover,
+.ncbi-blast-results__sort-btn:focus,
+.ncbi-blast-results__sort-btn:focus-visible,
+.ncbi-blast-results__sort-btn:active,
+.ncbi-blast-results__sort-btn.is-active {
+  background: transparent !important;
+  color: #fff !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+/* Sort up/down only on the active sorted column */
+.ncbi-blast-results__sort-icon {
+  display: none !important;
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  color: #205493 !important;
+  fill: currentColor !important;
+}
+
+.ncbi-blast-results__table thead th.is-sorted .ncbi-blast-results__sort-icon {
+  display: inline-block !important;
+}
+
+/* Active sorted column: light blue surface, header-blue text + icons */
+.ncbi-blast-results__table thead th.is-sorted {
+  background-color: #d9e8f6 !important;
+  color: #205493 !important;
+}
+
+.ncbi-blast-results__table thead th.is-sorted .ncbi-blast-results__sort-btn,
+.ncbi-blast-results__table thead th.is-sorted .ncbi-blast-results__sort-btn:hover,
+.ncbi-blast-results__table thead th.is-sorted .ncbi-blast-results__sort-btn:focus,
+.ncbi-blast-results__table thead th.is-sorted .ncbi-blast-results__sort-btn:focus-visible,
+.ncbi-blast-results__table thead th.is-sorted .ncbi-blast-results__sort-btn.is-active {
+  color: #205493 !important;
+  text-decoration: none !important;
+}
+
+.ncbi-blast-results__table thead th.is-sorted .ncbi-blast-results__sort-icon {
+  color: #205493 !important;
+  fill: currentColor !important;
+}
+
+.ncbi-blast-results__table thead th.is-sorted .ncbi-blast-results2__filter-trigger,
+.ncbi-blast-results__table thead th.is-sorted .ncbi-blast-results2__filter-trigger .usa-icon {
+  color: #205493 !important;
+  fill: currentColor !important;
+}
+
+.ncbi-blast-results__table thead th.is-sorted .ncbi-blast-results2__filter-trigger:hover,
+.ncbi-blast-results__table thead th.is-sorted .ncbi-blast-results2__filter-trigger:focus {
+  color: #205493 !important;
+  background-color: rgba(32, 84, 147, 0.1);
+}
+
+.ncbi-blast-results2__th .ncbi-blast-results__sort-btn {
+  min-width: 0;
+}
+
+.ncbi-blast-results__table tbody tr:nth-child(odd) td {
+  background-color: var(--ncbi-white, #fff);
+}
+
+.ncbi-blast-results__table tbody tr:nth-child(even) td {
+  background-color: var(--ncbi-gray-lightest, #f1f1f1);
+}
+
+/* Keep checkbox column pinned while scrolling horizontally */
+.ncbi-blast-results__table th:first-child,
+.ncbi-blast-results__table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  box-shadow: 2px 0 4px rgba(27, 27, 27, 0.08);
+}
+
+.ncbi-blast-results__table thead th:first-child {
+  z-index: 3;
+  background-color: #205493;
+}
+
+.ncbi-blast-results__table tbody tr:nth-child(odd) td:first-child {
+  background-color: var(--ncbi-white, #fff);
+}
+
+.ncbi-blast-results__table tbody tr:nth-child(even) td:first-child {
+  background-color: var(--ncbi-gray-lightest, #f1f1f1);
+}
+
+.ncbi-blast-results__row-check.usa-checkbox {
+  background: transparent;
+  margin: 0;
+  min-width: 1.5rem;
+}
+
+.ncbi-blast-results__row-check .usa-checkbox__label {
+  margin-top: 0;
+  padding-left: 1.4rem;
+  min-height: 1.25rem;
+  display: block;
+}
+
+.ncbi-blast-results__row-check .usa-checkbox__label::before {
+  margin-top: 0;
+}
+
+.ncbi-blast-results__table thead .ncbi-blast-results__row-check .usa-checkbox__label::before {
+  background: var(--ncbi-white);
+  box-shadow: 0 0 0 2px var(--ncbi-white);
+}
+
+.ncbi-blast-results__table thead .ncbi-blast-results__row-check .usa-checkbox__input:checked + .usa-checkbox__label::before {
+  background-color: var(--ncbi-primary, #005ea2);
+  background-image: url("static/img/uswds/correct8.svg"), linear-gradient(transparent, transparent);
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: 0.75rem auto;
+  box-shadow: 0 0 0 2px var(--ncbi-white);
+}
+
+.ncbi-blast-results__pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.ncbi-blast-results__pagination-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  font-size: 0.8125rem;
+}
+
+.ncbi-blast-results__page-link {
+  margin: 0;
+  padding: 0.15rem 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ncbi-primary, #005ea2);
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.ncbi-blast-results__page-link:hover:not(:disabled) {
+  text-decoration: underline;
+  color: var(--ncbi-primary-dark, #1a4480);
+}
+
+.ncbi-blast-results__page-link:disabled {
+  color: var(--ncbi-gray);
+  cursor: not-allowed;
+  text-decoration: none;
+  opacity: 1;
+}
+
+.ncbi-blast-results__page-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ncbi-blast-results__page-btn {
+  appearance: none;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding: 0 0.3rem;
+  border: 1px solid var(--ncbi-gray-lighter);
+  border-radius: 0.25rem;
+  background: var(--ncbi-white);
+  color: var(--ncbi-primary, #005ea2);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ncbi-blast-results__page-btn:hover {
+  background: #e7f0f8;
+}
+
+.ncbi-blast-results__page-btn.is-current {
+  background: var(--ncbi-primary, #005ea2);
+  border-color: var(--ncbi-primary, #005ea2);
+  color: #fff;
+  cursor: default;
+}
+
+.ncbi-blast-results__placeholder {
+  padding: 1.25rem;
+  border: 1px dashed var(--ncbi-gray-lighter);
+  border-radius: 0.25rem;
+  color: var(--ncbi-gray);
+  background: var(--ncbi-white);
+}
+
+.ncbi-blast-results__filter-backdrop {
+  display: none;
+}
+
+.ncbi-blast-results__filter-collapse-btn {
+  display: none;
+}
+
+@media (min-width: 64em) {
+  .ncbi-blast-results__filter-collapse-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    color: var(--ncbi-text);
+    flex-shrink: 0;
+  }
+
+  .ncbi-blast-results__filter-collapse-btn .usa-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .ncbi-blast-results__filter-collapse-icon,
+  .ncbi-blast-results__filter-collapse-label {
+    display: none;
+  }
+
+  .ncbi-blast-results__filter.is-collapsed {
+    padding: 0;
+    background: transparent;
+    border: none;
+    width: fit-content;
+  }
+
+  .ncbi-blast-results__zone:has(.ncbi-blast-results__filter.is-collapsed) {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .ncbi-blast-results__filter.is-collapsed .ncbi-blast-results__filter-header {
+    display: inline-flex;
+    margin-bottom: 0;
+  }
+
+  .ncbi-blast-results__filter.is-collapsed .ncbi-blast-results__filter-title,
+  .ncbi-blast-results__filter.is-collapsed .ncbi-blast-results__filter-collapse-chevron {
+    display: none;
+  }
+
+  .ncbi-blast-results__filter.is-collapsed .ncbi-blast-results__filter-form {
+    display: none;
+  }
+
+  .ncbi-blast-results__filter.is-collapsed .ncbi-blast-results__filter-collapse-btn {
+    width: auto;
+    height: auto;
+    padding: 0.4rem 0.75rem;
+    gap: 0.4rem;
+    border: 1px solid var(--ncbi-gray-lighter);
+    border-radius: 0.25rem;
+    background: var(--ncbi-gray-lightest);
+    color: var(--ncbi-text);
+    text-decoration: none;
+  }
+
+  .ncbi-blast-results__filter.is-collapsed .ncbi-blast-results__filter-collapse-btn:hover,
+  .ncbi-blast-results__filter.is-collapsed .ncbi-blast-results__filter-collapse-btn:focus,
+  .ncbi-blast-results__filter.is-collapsed .ncbi-blast-results__filter-collapse-btn:visited,
+  .ncbi-blast-results__filter.is-collapsed .ncbi-blast-results__filter-collapse-btn:active {
+    text-decoration: none;
+    background: #fff;
+  }
+
+  .ncbi-blast-results__filter.is-collapsed .ncbi-blast-results__filter-collapse-label {
+    text-decoration: none;
+  }
+
+  .ncbi-blast-results__filter.is-collapsed .ncbi-blast-results__filter-collapse-icon {
+    display: inline-block;
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .ncbi-blast-results__filter.is-collapsed .ncbi-blast-results__filter-collapse-label {
+    display: inline;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+}
+
+@media (max-width: 63.99em) {
+  .ncbi-blast-results__job-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ncbi-blast-results__zone {
+    grid-template-columns: 1fr;
+  }
+
+  .ncbi-blast-results__mobile-filter-bar {
+    display: block;
+  }
+
+  .ncbi-blast-results__filter-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ncbi-blast-results__filter-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(27, 27, 27, 0.45);
+    z-index: 400;
+  }
+
+  .ncbi-blast-results__filter-backdrop[hidden] {
+    display: none;
+  }
+
+  .ncbi-blast-results__filter {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(18rem, 92vw);
+    max-height: 100vh;
+    overflow-y: auto;
+    border-radius: 0;
+    border-left: none;
+    border-top: none;
+    border-bottom: none;
+    transform: translateX(-105%);
+    transition: transform 0.2s ease;
+    z-index: 401;
+    box-shadow: 4px 0 16px rgba(27, 27, 27, 0.12);
+  }
+
+  .ncbi-blast-results.is-filter-open .ncbi-blast-results__filter {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 39.99em) {
+  .ncbi-blast-results__job-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ncbi-blast-results__actions .usa-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.ncbi-blast-program-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+}
+
+.ncbi-blast-program-tiles--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  flex: 0 1 18rem;
+  max-width: 18rem;
+}
+
+.ncbi-algo-section {
+  margin: 0;
+  padding: 0 0 1rem;
+  border-bottom: 1px solid var(--ncbi-neutral-lighter);
+}
+
+.ncbi-algo-section:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.ncbi-algo-section + .ncbi-algo-section {
+  margin-top: 1rem;
+  padding-top: 0.25rem;
+}
+
+.ncbi-algo-params__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+}
+
+.ncbi-algo-params__header .ncbi-algo-section-title {
+  margin: 0;
+}
+
+.ncbi-algo-params__reset {
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ncbi-primary);
+  text-decoration: none;
+  padding: 0;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.ncbi-algo-params__reset:hover {
+  text-decoration: underline;
+  color: var(--ncbi-primary-dark);
+}
+
+.ncbi-algo-params__reset:focus,
+.ncbi-algo-params__reset:focus-visible {
+  outline: 0.25rem solid var(--ncbi-focus);
+  outline-offset: 0.125rem;
+}
+
+.ncbi-algo-section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ncbi-text);
+  margin: 0 0 0.75rem;
+  max-width: none;
+}
+
+.ncbi-algo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.875rem 1.25rem;
+  align-items: start;
+}
+
+.ncbi-algo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.ncbi-algo-field[hidden] {
+  display: none;
+}
+
+.ncbi-algo-field__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ncbi-text);
+  margin: 0;
+  max-width: none;
+}
+
+.ncbi-algo-field .ncbi-algo-input,
+.ncbi-algo-field .usa-input,
+.ncbi-algo-field .usa-select {
+  margin: 0;
+  max-width: 100%;
+  width: 100%;
+}
+
+.ncbi-algo-field .usa-checkbox {
+  margin: 0;
+}
+
+.ncbi-algo-repeats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ncbi-algo-repeats .usa-checkbox {
+  margin: 0;
+}
+
+/* Match checkbox label text indent (padding-left: 2rem) */
+.ncbi-algo-field .ncbi-algo-repeats__select {
+  margin-left: 2rem;
+  width: calc(100% - 2rem);
+  max-width: 18rem;
+}
+
+@media (min-width: 40em) {
+  .ncbi-algo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ncbi-algo-field--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+#blast-program-hint,
+#ncbi-org-suggest-prompt,
+#ncbi-max-seq-hint {
+  max-width: none;
+}
+
+.ncbi-blast-program-tile {
+  appearance: none;
+  cursor: pointer;
+  font: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--ncbi-base-lightest, #f0f0f0);
+  border: 1px solid var(--ncbi-gray-lighter, #dcdee0);
+  border-radius: 4px;
+  padding: 0.5rem 0.5rem;
+  min-height: 2.5rem;
+  color: inherit;
+  transition: border-color 0.12s, background 0.12s, box-shadow 0.12s;
+}
+
+.ncbi-blast-program-tile:hover {
+  border-color: var(--ncbi-primary, #005ea2);
+  background: var(--ncbi-primary-alt-lightest, #eff6fb);
+}
+
+.ncbi-blast-program-tile:focus {
+  outline: 2px solid var(--ncbi-primary, #005ea2);
+  outline-offset: 2px;
+}
+
+.ncbi-blast-program-tile.is-selected,
+.ncbi-blast-program-tile[aria-checked="true"] {
+  border-color: var(--ncbi-primary, #005ea2);
+  background: var(--ncbi-primary-alt-lighter, #d9e8f6);
+  box-shadow: inset 0 0 0 1px var(--ncbi-primary, #005ea2);
+}
+
+.ncbi-blast-program-tile__name {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--ncbi-primary-dark, #1a4480);
+  line-height: 1.2;
+}
+
+@media (max-width: 63.99em) {
+  .ncbi-blast-program-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ncbi-blast-program-tiles--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 39.99em) {
+  .ncbi-blast-program-tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .ncbi-blast-program-tiles--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+    flex: 1 1 100%;
+  }
+}
+
+/* Global Align — sub-title unification and inline subrange */
+.ncbi-subtitle {
+  display: block;
+  float: none;
+  margin: 0 0 0.25rem;
+  padding: 0;
+  max-width: none;
+  font-weight: 700;
+  color: var(--ncbi-text);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.ncbi-blast-advanced__subrange-block {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+  border: 0;
+  padding: 0;
+}
+
+.ncbi-blast-advanced__subrange-block .ncbi-blast-advanced__subrange-title {
+  margin: 0;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+}
+
+.ncbi-blast-advanced__subrange-block .ncbi-blast-advanced__subrange-fields {
+  padding-left: 0;
+}
+
+.ncbi-blast-advanced__subrange-fields {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.ncbi-blast-advanced__subrange-block .ncbi-blast-advanced__subrange-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ncbi-blast-advanced__subrange-block .ncbi-blast-advanced__subrange-field .usa-label {
+  margin: 0;
+  font-weight: 400;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.ncbi-blast-advanced__subrange-block .ncbi-blast-advanced__subrange-input {
+  max-width: 6rem;
+  margin: 0;
+}
+
+/* Compact sticky action bar for 2-step tools (e.g. Global Align) */
+.blast-action-bar--compact .blast-action-bar__inner {
+  max-width: 56rem;
+}
+
+.ncbi-seq-type-choices--row {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.ncbi-seq-type-choices--row .usa-radio {
+  margin: 0;
+}
+
+.ncbi-algo-program-hint {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  margin-bottom: 0.5rem;
+}
+
+.ncbi-input-heading {
+  margin-top: 1.25rem;
+}
+
+.ncbi-page-intro-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.5rem 0 1.25rem;
+  flex-wrap: wrap;
+}
+
+.ncbi-page-intro-controls .ncbi-subtitle {
+  margin: 0;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ncbi-page-intro-controls .ncbi-seq-type-choices--row {
+  align-items: center;
+}
+
+.ncbi-page-intro-controls .usa-radio__label {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+/* Alignments tab control bar */
+.ncbi-blast-align__controls {
+  gap: 1rem 1.25rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ncbi-blast-align__control-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ncbi-blast-align__divider {
+  display: inline-block;
+  width: 1px;
+  height: 1.75rem;
+  background: var(--ncbi-gray-lighter);
+}
+
+.ncbi-blast-align__control-label {
+  font-weight: 600;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.ncbi-blast-align__select {
+  max-width: 18rem;
+  margin: 0;
+}
+
+.ncbi-blast-align__cds {
+  align-items: center;
+}
+
+.ncbi-blast-align__cds .usa-checkbox {
+  background: transparent;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ncbi-blast-align__cds .usa-checkbox__label {
+  background: transparent;
+  margin-top: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.ncbi-blast-align__cds .usa-checkbox__input {
+  margin: 0;
+}
+
+.ncbi-blast-align__download {
+  margin-left: auto;
+}
+
+.ncbi-blast-align__download .ncbi-blast-download-menu__list {
+  left: auto;
+  right: 0;
+}
+
+.ncbi-blast-download-menu__toggle--filled {
+  color: var(--ncbi-white, #fff);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.ncbi-blast-download-menu__toggle--filled:hover,
+.ncbi-blast-download-menu__toggle--filled:focus {
+  color: var(--ncbi-white, #fff);
+}
+
+.ncbi-blast-download-menu__toggle--filled svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* Alignment header row: title left, restore defaults right */
+.ncbi-blast-align__header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.ncbi-blast-align__header-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ncbi-blast-align__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.ncbi-blast-align__nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--ncbi-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.ncbi-blast-align__nav-link:hover,
+.ncbi-blast-align__nav-link:focus {
+  color: var(--ncbi-primary-dark);
+  text-decoration: none;
+}
+
+.ncbi-blast-align__nav-link.is-disabled {
+  color: var(--ncbi-gray, #757575);
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.ncbi-blast-align__nav-link svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.ncbi-blast-align__reset-btn {
+  padding: 0.35rem 0.85rem;
+  font-size: 1rem;
+  line-height: 1;
+  margin: 0;
+}
+
+.ncbi-blast-align__header-actions {
+  align-items: center;
+}
+
+/* Global Align result — pairwise alignment display */
+.ncbi-blast-align {
+  background: var(--ncbi-white);
+  border: 1px solid var(--ncbi-gray-lighter);
+  border-radius: 4px;
+  padding: 1.25rem 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.ncbi-blast-align__header {
+  border-bottom: 1px solid var(--ncbi-gray-lighter);
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.ncbi-blast-align__title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+  line-height: 1.4;
+}
+
+.ncbi-blast-align__ids {
+  margin: 0;
+  color: var(--ncbi-text-muted, #565c65);
+  font-size: 0.85rem;
+}
+
+.ncbi-blast-align__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.5rem 1.25rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--ncbi-gray-lighter);
+}
+
+.ncbi-blast-align__stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.ncbi-blast-align__stats dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ncbi-text-muted, #565c65);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.ncbi-blast-align__stats dd {
+  font-size: 0.95rem;
+  margin: 0;
+  font-weight: 600;
+  color: var(--ncbi-text);
+}
+
+.ncbi-blast-align__pairwise {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Cascadia Code", "Roboto Mono", monospace;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  background: #fafafa;
+  border: 1px solid var(--ncbi-gray-lighter);
+  border-radius: 3px;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  margin: 0;
+  color: var(--ncbi-text);
+}
+
+.ncbi-blast-align__row {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* Dot plot */
+.ncbi-blast-dotplot {
+  background: var(--ncbi-white);
+  border: 1px solid var(--ncbi-gray-lighter);
+  border-radius: 4px;
+  padding: 1.25rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.ncbi-blast-dotplot .ncbi-blast-dotplot__description {
+  font-size: 1rem;
+  color: var(--ncbi-text);
+  margin: 0 auto 0.75rem;
+  max-width: none;
+  text-align: center;
+}
+
+.ncbi-blast-dotplot__canvas {
+  width: 100%;
+  max-width: 32rem;
+  height: auto;
+  display: block;
+  margin: 0.75rem auto 0;
+}
+
+.ncbi-blast-download-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.ncbi-blast-download-menu__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ncbi-blast-download-menu__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.ncbi-blast-download-menu__toggle::marker {
+  content: "";
+}
+
+.ncbi-blast-download-menu__toggle svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.15s ease;
+}
+
+.ncbi-blast-download-menu[open] .ncbi-blast-download-menu__toggle svg {
+  transform: rotate(180deg);
+}
+
+.ncbi-blast-download-menu__list {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  right: auto;
+  min-width: 14rem;
+  max-height: min(24rem, calc(100vh - 8rem));
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  background: var(--ncbi-white, #fff);
+  border: 1px solid var(--ncbi-gray-lighter);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  z-index: 30;
+}
+
+.ncbi-blast-download-menu__item {
+  display: block;
+  padding: 0.4rem 0.9rem;
+  color: var(--ncbi-text);
+  font-size: 0.85rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ncbi-blast-download-menu__item:hover,
+.ncbi-blast-download-menu__item:focus {
+  background: var(--ncbi-gray-lightest, #f0f0f0);
+  color: var(--ncbi-primary);
+  text-decoration: none;
+}
