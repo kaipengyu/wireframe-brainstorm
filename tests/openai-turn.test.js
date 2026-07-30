@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 import { runTurn, SYSTEM_PROMPT, QUESTION_ONLY_PROMPT } from "../lib/openai-turn.js";
 
 describe("openai-turn prompts", () => {
-  it("SYSTEM_PROMPT embeds USWDS cheatsheet and pairing rule", () => {
+  it("SYSTEM_PROMPT embeds NCBI cheatsheet and pairing rule", () => {
     assert.ok(SYSTEM_PROMPT.includes("USWDS"), "no USWDS mention");
-    assert.ok(SYSTEM_PROMPT.includes("usa-banner"), "cheatsheet not injected");
+    assert.ok(SYSTEM_PROMPT.includes("ncbi-header"), "cheatsheet not injected");
     assert.match(SYSTEM_PROMPT, /choices\[i\]\.id.*wireframes\[i\]\.id/i);
-    assert.match(SYSTEM_PROMPT, /#005ea2/);
+    assert.match(SYSTEM_PROMPT, /#0071bc/);
   });
 
   it("QUESTION_ONLY_PROMPT includes pairing rule", () => {
