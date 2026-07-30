@@ -1,20 +1,21 @@
 import { describe, it, mock, afterEach } from "node:test";
 import assert from "node:assert/strict";
-import { runBuild, BUILD_PROMPT, USWDS_CDN_LINKS } from "../lib/build.js";
+import { runBuild, BUILD_PROMPT, THEME_HEAD_LINKS } from "../lib/build.js";
 
 describe("BUILD_PROMPT", () => {
-  it("includes cheatsheet tokens and CDN lines", () => {
-    assert.ok(BUILD_PROMPT.includes("usa-banner"));
-    assert.ok(BUILD_PROMPT.includes("usa-identifier"));
-    assert.ok(BUILD_PROMPT.includes("uswds.min.css"));
+  it("includes NCBI theme links and chrome classes", () => {
+    assert.ok(BUILD_PROMPT.includes("styles.css"));
+    assert.ok(BUILD_PROMPT.includes("custom.css"));
+    assert.ok(BUILD_PROMPT.includes("ncbi-header"));
+    assert.ok(BUILD_PROMPT.includes("ncbi-footer"));
+    assert.ok(BUILD_PROMPT.includes("ncbi-hero"));
     assert.match(BUILD_PROMPT, /Return ONLY JSON/i);
   });
 
-  it("exposes USWDS_CDN_LINKS array of three strings", () => {
-    assert.equal(USWDS_CDN_LINKS.length, 3);
-    for (const link of USWDS_CDN_LINKS) {
-      assert.match(link, /jsdelivr\.net.*uswds/);
-    }
+  it("exposes THEME_HEAD_LINKS with styles + custom css", () => {
+    assert.ok(THEME_HEAD_LINKS.some((l) => /styles\.css/.test(l)));
+    assert.ok(THEME_HEAD_LINKS.some((l) => /custom\.css/.test(l)));
+    assert.ok(THEME_HEAD_LINKS.some((l) => /uswds-init/.test(l)));
   });
 });
 
@@ -47,28 +48,50 @@ describe("runBuild", () => {
     selectedId: "a",
   };
 
-  const goodHtml = `<!doctype html><html><head><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@uswds/uswds@3/dist/css/uswds.min.css"></head><body class="usa-body"><section class="usa-banner">gov</section><header class="usa-header usa-header--basic"></header><main></main><footer class="usa-identifier"></footer></body></html>`;
+  const goodHtml = `<!doctype html><html><head>
+<script src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.8.2/dist/js/uswds-init.min.js"></script>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="custom.css" />
+</head><body>
+<header class="usa-header"><div class="ncbi-header">NCBI</div></header>
+<main id="maincontent"></main>
+<footer class="ncbi-footer">foot</footer>
+<script src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.8.2/dist/js/uswds.min.js"></script>
+</body></html>`;
 
   it("returns validated html on happy path", async () => {
     globalThis.fetch = mock.fn(async () => fakeResponse(goodHtml));
     const out = await runBuild({ apiKey: "sk-test", session: goodSession });
     assert.equal(out.html, goodHtml);
-    assert.equal(out.model, "gpt-4.1-mini");
   });
 
-  it("rejects html missing USWDS stylesheet link", async () => {
+  it("rejects html missing theme stylesheets", async () => {
     globalThis.fetch = mock.fn(async () =>
-      fakeResponse("<!doctype html><html><body></body></html>")
+      fakeResponse(
+        `<!doctype html><html><head><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@uswds/uswds@3/dist/css/uswds.min.css"></head><body><div class="ncbi-header"></div><div class="ncbi-footer"></div></body></html>`
+      )
     );
     await assert.rejects(
       () => runBuild({ apiKey: "sk-test", session: goodSession }),
-      /uswds/i
+      /theme|styles\.css|custom\.css/i
+    );
+  });
+
+  it("rejects html missing ncbi-header or ncbi-footer", async () => {
+    globalThis.fetch = mock.fn(async () =>
+      fakeResponse(
+        `<!doctype html><html><head><link rel="stylesheet" href="styles.css" /><link rel="stylesheet" href="custom.css" /></head><body><main></main></body></html>`
+      )
+    );
+    await assert.rejects(
+      () => runBuild({ apiKey: "sk-test", session: goodSession }),
+      /ncbi-header|ncbi-footer/i
     );
   });
 
   it("rejects html not starting with doctype/html tag", async () => {
     globalThis.fetch = mock.fn(async () =>
-      fakeResponse('<div class="usa-alert">uswds.min.css</div>')
+      fakeResponse('<div class="ncbi-header">styles.css custom.css</div>')
     );
     await assert.rejects(
       () => runBuild({ apiKey: "sk-test", session: goodSession }),
@@ -78,7 +101,7 @@ describe("runBuild", () => {
 
   it("rejects html larger than 80KB", async () => {
     const big =
-      '<!doctype html><html><head><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@uswds/uswds@3/dist/css/uswds.min.css"></head><body>' +
+      '<!doctype html><html><head><link rel="stylesheet" href="styles.css" /><link rel="stylesheet" href="custom.css" /></head><body><div class="ncbi-header"></div><div class="ncbi-footer"></div>' +
       "x".repeat(90000) +
       "</body></html>";
     globalThis.fetch = mock.fn(async () => fakeResponse(big));
@@ -123,12 +146,5 @@ describe("runBuild", () => {
     const userMsg = captured.messages.find((m) => m.role === "user");
     assert.ok(Array.isArray(userMsg.content));
     assert.ok(userMsg.content.some((p) => p.type === "image_url"));
-  });
-
-  it("accepts html with uswds-init.min.js link", async () => {
-    const htmlWithInit = `<!doctype html><html><head><script src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3/dist/js/uswds-init.min.js"></script></head><body></body></html>`;
-    globalThis.fetch = mock.fn(async () => fakeResponse(htmlWithInit));
-    const out = await runBuild({ apiKey: "sk-test", session: goodSession });
-    assert.equal(out.html, htmlWithInit);
   });
 });
