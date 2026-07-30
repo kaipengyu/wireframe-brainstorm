@@ -1,3 +1,5 @@
+import { rewriteThemeUrls } from "./theme-urls.js";
+
 const TOKEN_KEY = "wireframe-brainstorm.authToken";
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 
@@ -257,7 +259,7 @@ function renderBuilt() {
   el.question.hidden = true;
   el.composer.hidden = true;
   el.buildBar.hidden = true;
-  el.builtFrame.srcdoc = state.built.html;
+  el.builtFrame.srcdoc = rewriteThemeUrls(state.built.html);
 }
 
 function applyState(data) {
@@ -392,7 +394,8 @@ function copyBuiltHtml() {
 
 function openBuiltInTab() {
   if (!state?.built?.html) return;
-  const blob = new Blob([state.built.html], { type: "text/html" });
+  const html = rewriteThemeUrls(state.built.html);
+  const blob = new Blob([html], { type: "text/html" });
   const url = URL.createObjectURL(blob);
   window.open(url, "_blank", "noopener");
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
